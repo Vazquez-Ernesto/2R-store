@@ -334,6 +334,8 @@ export default function App() {
             <a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
             {' · '}
             <a href={LINKS.youtube} target="_blank" rel="noreferrer">YouTube</a>
+            {' · '}
+            <a href="/proveedores/">Proveedores</a>
           </span>
         </div>
       </footer>

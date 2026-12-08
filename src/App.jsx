@@ -1,0 +1,328 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ARTIST, BRAND, CITY, DROP, EMAIL, LINKS, TRACKS, WHATSAPP_NUMBER } from './config.js'
+import { CATEGORIES, COLORS, PRODUCTS, formatARS } from './products.js'
+import Garment from './Garment.jsx'
+
+const STORAGE_KEY = '2r-bolsa-v1'
+
+function loadCart() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return raw ? JSON.parse(raw) : []
+  } catch {
+    return []
+  }
+}
+
+function Marquee({ items, reverse, tone }) {
+  const row = items.map((t, i) => <span key={i}>{t}<i aria-hidden="true">✦</i></span>)
+  return (
+    <div className={`marquee ${tone || ''}`} aria-hidden="true">
+      <div className={`marquee-track ${reverse ? 'rev' : ''}`}>{row}{row}{row}{row}</div>
+    </div>
+  )
+}
+
+function Hero() {
+  const ref = useRef(null)
+  // El "2R" rojo se revela donde pasa el puntero
+  const onMove = (e) => {
+    const r = ref.current.getBoundingClientRect()
+    ref.current.style.setProperty('--x', `${e.clientX - r.left}px`)
+    ref.current.style.setProperty('--y', `${e.clientY - r.top}px`)
+    ref.current.classList.add('tracking')
+  }
+  return (
+    <header className="hero" ref={ref} onPointerMove={onMove} id="inicio">
+      <div className="hero-meta">
+        <span>{DROP}</span><span>{CITY} — AR</span><span>Hecho a pedido</span>
+      </div>
+      <div className="hero-word" aria-hidden="true">
+        <span className="hw-outline">{BRAND}</span>
+        <span className="hw-fill">{BRAND}</span>
+      </div>
+      <div className="hero-bottom">
+        <h1>Ropa urbana<br />que sale de<br /><em>la música.</em></h1>
+        <div className="hero-cta">
+          <p>Negro, rojo y gris. No hay stock: cada prenda se hace cuando la pedís.</p>
+          <a className="btn btn-red" href="#drop">Ver el drop ↓</a>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function ProductCard({ product, index, onAdd }) {
+  const [color, setColor] = useState(product.colors[0])
+  const [size, setSize] = useState(product.sizes.length === 1 ? product.sizes[0] : null)
+  const [warn, setWarn] = useState(false)
+  const [added, setAdded] = useState(false)
+
+  const add = () => {
+    if (!size) { setWarn(true); return }
+    onAdd({ id: product.id, name: product.name, price: product.price, color, size })
+    setAdded(true)
+    setTimeout(() => setAdded(false), 1400)
+  }
+
+  return (
+    <article className="card">
+      <div className={`card-art tone-${color}`}>
+        <span className="card-num">{String(index + 1).padStart(2, '0')}</span>
+        <span className="card-tag">A pedido</span>
+        <Garment type={product.type} color={color} print={product.print} />
+      </div>
+      <div className="card-info">
+        <div className="card-head">
+          <h3>{product.name}</h3>
+          <strong>{formatARS(product.price)}</strong>
+        </div>
+        <p className="card-note">{product.note}</p>
+
+        <div className="card-row">
+          <div className="swatches" role="group" aria-label="Color">
+            {product.colors.map((c) => (
+              <button key={c} type="button" className={`swatch ${c === color ? 'on' : ''}`}
+                style={{ '--sw': COLORS[c].hex }} aria-label={COLORS[c].label}
+                aria-pressed={c === color} onClick={() => setColor(c)} />
+            ))}
+            <span className="swatch-name">{COLORS[color].label}</span>
+          </div>
+        </div>
+
+        <div className={`sizes ${warn && !size ? 'warn' : ''}`} role="group" aria-label="Talle">
+          {product.sizes.map((s) => (
+            <button key={s} type="button" className={`size ${s === size ? 'on' : ''}`}
+              aria-pressed={s === size} onClick={() => { setSize(s); setWarn(false) }}>{s}</button>
+          ))}
+        </div>
+        {warn && !size && <p className="warn-text">Elegí un talle</p>}
+
+        <button type="button" className={`btn btn-add ${added ? 'done' : ''}`} onClick={add}>
+          {added ? 'En la bolsa ✓' : 'Agregar a la bolsa +'}
+        </button>
+      </div>
+    </article>
+  )
+}
+
+function buildWhatsAppUrl(cart, total) {
+  const lines = cart.map(
+    (i) => `• ${i.qty}x ${i.name} — Talle ${i.size} — ${COLORS[i.color].label} — ${formatARS(i.price * i.qty)}`
+  )
+  const msg = [
+    `Hola ${BRAND}! Quiero hacer este pedido:`,
+    '',
+    ...lines,
+    '',
+    `Total estimado: ${formatARS(total)}`,
+    '',
+    'Mi nombre: ',
+    'Zona de entrega: ',
+  ].join('\n')
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
+}
+
+function Cart({ open, onClose, cart, setQty, remove }) {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0)
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  return (
+    <>
+      <div className={`scrim ${open ? 'open' : ''}`} onClick={onClose} />
+      <aside className={`cart ${open ? 'open' : ''}`} aria-hidden={!open} aria-label="Bolsa de compra">
+        <div className="cart-top">
+          <h2>Bolsa</h2>
+          <button type="button" className="link" onClick={onClose}>Cerrar ✕</button>
+        </div>
+
+        {cart.length === 0 ? (
+          <div className="cart-empty">
+            <p className="big">Vacía.</p>
+            <p>Sumá algo del drop y armamos tu pedido.</p>
+          </div>
+        ) : (
+          <ul className="cart-list">
+            {cart.map((i) => (
+              <li key={i.key}>
+                <span className="dot" style={{ background: COLORS[i.color].hex }} />
+                <div className="ci-main">
+                  <strong>{i.name}</strong>
+                  <span>{COLORS[i.color].label} · Talle {i.size}</span>
+                  <div className="qty">
+                    <button type="button" aria-label="Restar" onClick={() => setQty(i.key, i.qty - 1)}>−</button>
+                    <span>{i.qty}</span>
+                    <button type="button" aria-label="Sumar" onClick={() => setQty(i.key, i.qty + 1)}>+</button>
+                    <button type="button" className="link rm" onClick={() => remove(i.key)}>Quitar</button>
+                  </div>
+                </div>
+                <span className="ci-price">{formatARS(i.price * i.qty)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {cart.length > 0 && (
+          <div className="cart-bottom">
+            <div className="total"><span>Total estimado</span><strong>{formatARS(total)}</strong></div>
+            <a className="btn btn-red btn-wa" href={buildWhatsAppUrl(cart, total)} target="_blank" rel="noreferrer">
+              Pedir por WhatsApp →
+            </a>
+            <p className="fine">Se abre WhatsApp con tu pedido ya escrito. Ahí coordinamos pago, plazo y envío.</p>
+          </div>
+        )}
+      </aside>
+    </>
+  )
+}
+
+const STEPS = [
+  ['Elegís', 'Armás tu bolsa con prenda, color y talle.'],
+  ['Pedís', 'Un toque y el pedido nos llega por WhatsApp.'],
+  ['Se produce', 'Tu prenda se hace para vos. Nada de stock parado.'],
+  ['Te llega', 'Coordinamos entrega o envío a donde estés.'],
+]
+
+const FAQ = [
+  ['¿Cuánto tarda?', 'Cada prenda se produce cuando la pedís. El plazo te lo confirmamos por WhatsApp al cerrar el pedido.'],
+  ['¿Cómo pago?', 'Lo coordinamos por WhatsApp una vez que confirmamos tu pedido.'],
+  ['¿Hacen envíos?', `Estamos en ${CITY}. Entrega y envíos se arreglan al momento de pedir.`],
+  ['¿Y si no sé mi talle?', 'Escribinos y te pasamos las medidas de cada prenda antes de producirla.'],
+]
+
+export default function App() {
+  const [cart, setCart] = useState(loadCart)
+  const [open, setOpen] = useState(false)
+  const [cat, setCat] = useState('todo')
+
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)) } catch { /* sin storage: sigue andando */ }
+  }, [cart])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }, [open])
+
+  const count = cart.reduce((s, i) => s + i.qty, 0)
+  const visible = useMemo(
+    () => PRODUCTS.filter((p) => cat === 'todo' || p.category === cat),
+    [cat]
+  )
+
+  const add = (item) => {
+    const key = `${item.id}-${item.color}-${item.size}`
+    setCart((prev) => {
+      const found = prev.find((i) => i.key === key)
+      return found
+        ? prev.map((i) => (i.key === key ? { ...i, qty: i.qty + 1 } : i))
+        : [...prev, { ...item, key, qty: 1 }]
+    })
+  }
+  const setQty = (key, qty) =>
+    setCart((prev) => (qty <= 0 ? prev.filter((i) => i.key !== key) : prev.map((i) => (i.key === key ? { ...i, qty } : i))))
+  const remove = (key) => setCart((prev) => prev.filter((i) => i.key !== key))
+
+  return (
+    <>
+      <div className="grain" aria-hidden="true" />
+      <nav className="nav">
+        <a href="#inicio" className="logo">{BRAND}<small>by {ARTIST}</small></a>
+        <div className="nav-links">
+          <a href="#drop">Drop</a>
+          <a href="#proceso">Cómo funciona</a>
+          <a href="#sonido">Sonido</a>
+        </div>
+        <button type="button" className="bag" onClick={() => setOpen(true)}>
+          Bolsa <b>{count}</b>
+        </button>
+      </nav>
+
+      <Hero />
+      <Marquee items={['Hecho a pedido', 'Negro', 'Rojo', 'Gris', CITY, DROP]} tone="red" />
+
+      <main>
+        <section className="drop" id="drop">
+          <div className="section-head">
+            <p className="kicker">{DROP} / {PRODUCTS.length} piezas</p>
+            <h2>El drop</h2>
+            <div className="filters" role="group" aria-label="Filtrar por categoría">
+              {CATEGORIES.map((c) => (
+                <button key={c.id} type="button" className={`chip ${cat === c.id ? 'on' : ''}`}
+                  aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.label}</button>
+              ))}
+            </div>
+          </div>
+          <div className="grid">
+            {visible.map((p) => (
+              <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} onAdd={add} />
+            ))}
+          </div>
+        </section>
+
+        <section className="process" id="proceso">
+          <p className="kicker">Sin stock / sin sobrantes</p>
+          <h2>Cómo<br />funciona</h2>
+          <ol className="steps">
+            {STEPS.map(([t, d], i) => (
+              <li key={t}>
+                <span className="step-n">{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <Marquee items={TRACKS} reverse tone="drip" />
+
+        <section className="sound" id="sonido">
+          <div className="sound-text">
+            <p className="kicker">{ARTIST} / {BRAND}</p>
+            <h2>Primero<br />el <em>sonido.</em><br />Después<br />la ropa.</h2>
+          </div>
+          <div className="sound-side">
+            <p>{BRAND} es la ropa de {ARTIST}. Blanco y negro, grano, cadena y capucha: la misma estética de los temas, llevada a lo que te ponés.</p>
+            <a className="big-link" href={LINKS.youtube} target="_blank" rel="noreferrer">
+              <span>Escuchar en YouTube</span><span>↗</span>
+            </a>
+            <a className="big-link" href={LINKS.instagram} target="_blank" rel="noreferrer">
+              <span>Seguir en Instagram</span><span>↗</span>
+            </a>
+          </div>
+        </section>
+
+        <section className="faq">
+          <h2>Dudas</h2>
+          <div className="faq-list">
+            {FAQ.map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}<span aria-hidden="true">+</span></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-word" aria-hidden="true">{BRAND}</div>
+        <div className="footer-row">
+          <span>© {new Date().getFullYear()} {BRAND} — {CITY}, Argentina</span>
+          <span>{EMAIL}</span>
+          <span>
+            <a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
+            {' · '}
+            <a href={LINKS.youtube} target="_blank" rel="noreferrer">YouTube</a>
+          </span>
+        </div>
+      </footer>
+
+      <Cart open={open} onClose={() => setOpen(false)} cart={cart} setQty={setQty} remove={remove} />
+    </>
+  )
+}

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proveedores 2R</title>
+<meta name="claude:search" content="Tablero para contactar y comparar talleres de estampado y proveedores de ropa en CABA. Cada proveedor tiene un mensaje listo, botones para escribir por WhatsApp, Instagram o correo, y campos para anotar mínimo, precio, plazo y calidad; arriba una tabla compara las respuestas. Estilo oscuro con acento rojo; CRM, seguimiento de cotizaciones, pipeline de proveedores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e0e;--card:#171717;--card2:#1e1e1e;--line:#2c2c2c;--text:#ececec;--mute:#9a9a9a;--red:#e10600;--red2:#ff4a44;--green:#2f9e5b;--amber:#d9a400}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 'Space Grotesk',system-ui,sans-serif;padding:32px 16px 80px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font:400 clamp(40px,7vw,72px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red)}
+h2{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:40px 0 14px}
+.sub{color:var(--mute);font:12px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 22px}
+.note{border:1px solid var(--line);border-left:4px solid var(--red);background:#151515;border-radius:10px;padding:14px 16px;color:#cfcfcf;font-size:14px;margin-bottom:22px}
+.note b{color:var(--text)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{background:#1c1c1c;border:1px solid #3a3a3a;border-radius:8px;padding:9px 13px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text)}
+.btn:hover{border-color:#777}
+.btn.red{background:var(--red);border-color:var(--red);color:#000}
+.btn.red:hover{background:var(--red2)}
+.btn.ghost{background:none}
+.btn[disabled],.btn.off{opacity:.35;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:#161616;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:500}
+.chip.on{background:var(--red);border-color:var(--red);color:#000;font-weight:700}
+.maps{display:flex;flex-wrap:wrap;gap:8px}
+.maps a{font-size:13px;color:#ddd;border:1px dashed #444;border-radius:8px;padding:7px 11px;text-decoration:none}
+.maps a:hover{border-color:var(--red);color:var(--red2)}
+/* tabla */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:#141414;cursor:pointer;user-select:none}
+th:hover{color:var(--text)}
+tr:last-child td{border-bottom:0}
+td.best{color:#6ee29a;font-weight:700}
+td.best::after{content:' ★';font-size:11px}
+td a{color:var(--text)}
+.empty{color:#555}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;border:1px solid #444}
+.st-pendiente{color:#bbb}.st-enviado{color:#7fb2ff;border-color:#35507a}.st-respondio{color:#ffd166;border-color:#6b5a20}.st-muestra{color:#ff9f5a;border-color:#6b4020}.st-elegido{color:#6ee29a;border-color:#2b6b45}.st-descartado{color:#777;border-color:#333}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card.descartado{opacity:.55}
+.card.elegido{border-color:#2b6b45;box-shadow:0 0 0 1px #2b6b45}
+.c-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.c-name{font-size:21px;font-weight:700}
+.c-zone{color:var(--mute);font-size:13px;margin-top:2px}
+.c-info{color:var(--red2);font-size:13px;margin:8px 0 12px}
+.c-tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;border:1px solid #3a3a3a;border-radius:999px;padding:4px 9px;color:#ccc}
+select{background:#111;border:1px solid #3a3a3a;border-radius:8px;padding:7px 9px}
+textarea{width:100%;min-height:150px;background:#101010;border:1px solid #333;border-radius:10px;padding:12px;resize:vertical;line-height:1.5;font-size:14px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.box{border:1px solid #2e2e2e;background:var(--card2);border-radius:12px;padding:14px;margin-top:12px}
+.box h3{font-size:15px;margin-bottom:10px}
+.box.follow{border-color:#2b6b45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:grid;gap:4px;font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+input{background:#101010;border:1px solid #333;border-radius:8px;padding:8px 10px;font:400 14px 'Space Grotesk',sans-serif;color:var(--text);width:100%}
+.stars{display:flex;gap:2px}
+.stars button{background:none;border:0;font-size:22px;line-height:1;color:#444;padding:0 1px}
+.stars button.on{color:var(--amber)}
+details.edit{margin-top:12px}
+details.edit summary{cursor:pointer;color:var(--mute);font-size:13px}
+.contact-text{font:12px 'JetBrains Mono',monospace;color:var(--mute);margin-top:6px;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--text);color:#000;font-weight:700;padding:10px 16px;border-radius:10px;transition:transform .25s;z-index:9}
+.toast.show{transform:translateX(-50%)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#importBox{display:none;margin-top:10px}
+@media (max-width:600px){body{padding:20px 10px 60px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Proveedores <em>2R</em></h1>
+  <p class="sub">Estampado y prendas · CABA · lo que anotás se guarda en este navegador</p>
+
+  <div class="note">
+    <b>Cómo usarla:</b> elegí un proveedor, tocá <b>WhatsApp con el mensaje</b> (o Instagram / correo) y marcá el estado en <b>Enviado</b>. Cuando te respondan, anotá mínimo, precio, plazo y, cuando tengas la muestra, la calidad: la tabla de arriba marca con ★ el mejor de cada columna.
+    Los datos de contacto y lo que dice cada uno salen de sus propias webs; confirmalos al hablar. Lo que anotás queda solo en este navegador: usá <b>Copiar respaldo</b> de vez en cuando.
+  </div>
+
+  <h2>Comparación</h2>
+  <div class="tbl-wrap"><table id="tbl"></table></div>
+
+  <h2>Buscar más en Maps</h2>
+  <div class="maps" id="maps"></div>
+
+  <h2>Proveedores</h2>
+  <div class="chips" id="fStatus"></div>
+  <div class="chips" id="fType"></div>
+  <div id="cards"></div>
+
+  <div class="box">
+    <h3>Agregar proveedor (lo que encuentres en Maps o Instagram)</h3>
+    <form id="addForm" class="grid">
+      <label>Nombre<input name="name" required placeholder="Ej: Estampados Once"></label>
+      <label>Tipo<select name="type" id="addType"></select></label>
+      <label>Zona / dirección<input name="zone" placeholder="Ej: Av. Avellaneda 3000"></label>
+      <label>WhatsApp<input name="wa" placeholder="11 2345-6789"></label>
+      <label>Instagram<input name="ig" placeholder="@usuario"></label>
+      <label>Correo<input name="email" type="email" placeholder="ventas@..."></label>
+      <div style="align-self:end"><button class="btn red" type="submit">Agregar +</button></div>
+    </form>
+  </div>
+
+  <div class="foot">
+    <button class="btn" id="backup">Copiar respaldo</button>
+    <button class="btn" id="showImport">Pegar respaldo</button>
+    <button class="btn ghost" id="reset">Volver a la lista original</button>
+  </div>
+  <div id="importBox" class="box">
+    <h3>Pegá acá el respaldo que copiaste</h3>
+    <textarea id="importText" placeholder='{"version":1,...}'></textarea>
+    <div class="row"><button class="btn red" id="doImport">Cargar respaldo</button><span id="importMsg" class="contact-text"></span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'proveedores-2r-v1';
+const ME = { name: 'Skermo', brand: '2R', web: 'https://2r-store.vercel.app/', ig: '@skermo2r' };
+
+const TYPES = {
+  estampado: 'Estampería DTF',
+  prenda: 'Prenda + estampado',
+  lisas: 'Prendas lisas',
+  confeccion: 'Taller / bordado',
+};
+const STATUSES = [
+  ['pendiente','Pendiente'],['enviado','Enviado'],['respondio','Respondió'],
+  ['muestra','Muestra pedida'],['elegido','Elegido'],['descartado','Descartado'],
+];
+
+const TEMPLATES = {
+  estampado: n => `Hola ${n}! ¿Cómo están? Soy ${ME.name}, músico de rap de CABA. Estoy lanzando ${ME.brand}, mi marca de ropa urbana, con venta a pedido desde mi web: ${ME.web}
+
+Busco una estampería para trabajar de forma fija. Les quería consultar:
+- ¿Cuál es el mínimo por pedido? ¿Hacen de a 1 o 2 prendas?
+- Precio aproximado de un estampado DTF tamaño A4 y A3 (pecho o espalda) sobre prenda negra.
+- Plazo de entrega para pedidos chicos.
+- ¿Puedo llevar yo las prendas lisas o las proveen ustedes?
+- ¿Hacen precio si les paso pedidos todas las semanas?
+
+Gracias! Mi IG es ${ME.ig}`,
+  prenda: n => `Hola ${n}! ¿Cómo están? Soy ${ME.name}, músico de rap de CABA. Estoy lanzando ${ME.brand}, mi marca de ropa urbana, con venta a pedido desde mi web: ${ME.web}
+
+Vi que hacen la prenda con el estampado incluido. Les quería consultar:
+- ¿Cuál es el mínimo por pedido?
+- Precio de una remera oversize negra con estampa DTF A3 en espalda + logo chico en pecho.
+- Lo mismo en buzo con capucha (frisa).
+- ¿Qué gramaje de algodón usan y qué talles tienen (S a XXL)?
+- Plazo de entrega para pedidos de 1 a 5 prendas.
+
+Gracias! Mi IG es ${ME.ig}`,
+  lisas: n => `Hola ${n}! Soy ${ME.name}, tengo una marca de ropa urbana (${ME.brand}) y estoy buscando proveedor de prendas lisas para estampar.
+
+Me interesan remeras oversize de algodón pesado y buzos con capucha de frisa, en negro, gris y rojo.
+- ¿Cuál es la compra mínima?
+- ¿Precio por unidad y por cantidad?
+- ¿Qué talles tienen (S a XXL) y qué gramaje?
+- ¿Puedo ir a ver la calidad antes de comprar?
+
+Gracias!`,
+  confeccion: n => `Hola ${n}! Soy ${ME.name}, artista de rap de CABA, y tengo la marca de ropa ${ME.brand}: ${ME.web}
+
+Estoy evaluando producir prendas con mi etiqueta (remeras oversize, hoodies, gorras bordadas) y quería consultar:
+- ¿Cuál es el mínimo por modelo y por color?
+- ¿Precio aproximado por unidad en ese mínimo?
+- ¿Hacen muestra antes de la producción? ¿Cuánto sale?
+- ¿Plazo de producción?
+
+Gracias, quedo atento!`,
+};
+const FOLLOW = {
+  recordatorio: n => `Hola ${n}! ¿Cómo andan? Les escribí hace unos días por la consulta de estampado/prendas para mi marca ${ME.brand}. ¿Pudieron verla? Si les sirve, les paso el diseño para que me coticen. Gracias!`,
+  muestra: n => `Hola ${n}! Gracias por la info. Me gustaría arrancar con una muestra: 1 remera oversize negra con el diseño de ${ME.brand} (les paso el archivo). ¿Cuánto sería y para cuándo la tendrían? La quiero lavar un par de veces para ver cómo queda el estampado antes de hacer pedidos fijos.`,
+};
+
+// Datos tomados de la web de cada proveedor (revisados el 08/12/2026)
+const SEED = [
+  { id:'fl', name:'FL Fábrica de Ropa', type:'prenda', zone:'Ancón 5321, Palermo, CABA',
+    info:'Sin mínimo: desde 1 remera o buzo oversize; DTF desde 1 metro o A3. Listo en 24-48 h hábiles. Retiro en Palermo o envío a CABA/GBA.',
+    wa:'5491125633044', tel:'+541147716613', email:'ventas@flfabrica.com.ar', ig:'flfabrica', web:'https://flfabrica.com.ar/' },
+  { id:'nova', name:'Nova Estampados', type:'estampado', zone:'Ubicación no publicada (retiro en depósito, coordinando)',
+    info:'DTF y sublimado. Sin mínimo: trabajan desde 1 unidad.',
+    wa:'5491130221134', email:'info@novaestampados.com.ar', ig:'novaestampados', web:'https://novaestampados.com.ar/' },
+  { id:'rc', name:'RC Publicidad', type:'estampado', zone:'Buenos Aires (dirección no publicada) · Lun a Vie 9 a 18',
+    info:'DTF, sublimación, vinilo y serigrafía. DTF sin mínimo. Pedidos simples en 3 a 5 días hábiles. Tienen cotizador en la web.',
+    wa:'5491169739597', email:'info@rcpublicidadonce.com', ig:'rc.publicidad', web:'https://www.rcpublicidadonce.com/?page_id=85' },
+  { id:'estampame', name:'Estampame', type:'estampado', zone:'Ciudad de la Paz 930, CABA (con turno)',
+    info:'DTF desde pocas unidades, con base blanca para remeras y buzos oscuros. Mencionan merch de artistas.',
+    wa:'5491147846519', tel:'+541147846519', email:'estampame@gmail.com', ig:'', web:'https://www.estampame.com/sitioweb/dtf/' },
+  { id:'dfstampa', name:'DF Stampa', type:'estampado', zone:'Mataderos, CABA',
+    info:'Sublimación, DTG, DTF y vinilo. Mínimo 1 unidad, 7 a 10 días (según Semillero Textil). No publican contacto: buscalo en Maps y cargalo abajo en "Editar contacto".',
+    wa:'', email:'', ig:'', web:'https://semillerotextil.com/proveedor/df-stampa' },
+  { id:'digitaltex', name:'DigitalTex', type:'estampado', zone:'Av. Juan de Garay 945, CABA',
+    info:'Venden el film DTF impreso por metro (no la prenda estampada). Sirve más adelante, si estampás vos o con volumen.',
+    wa:'5491141700467', tel:'+5491141700467', email:'contacto@digitaltex.com.ar', ig:'dtf.stamp', web:'https://v2.digitaltex.ar/dtf-caba' },
+  { id:'remanija', name:'Remanija', type:'prenda', zone:'CABA y GBA',
+    info:'Mínimo 30 unidades. Remeras desde $19.500 c/u (30 u. con 1 estampa DTF), según su web. Para cuando tengas volumen.',
+    wa:'5491154970961', email:'hola@remanija.com.ar', ig:'remanijasolucionestextiles', web:'https://remanija.com.ar/' },
+];
+
+const MAPS = [
+  ['Prendas lisas por mayor · Av. Avellaneda','remeras lisas por mayor Avenida Avellaneda Flores'],
+  ['Buzos lisos mayorista · Once','buzos lisos mayorista Once Balvanera'],
+  ['Estampado DTF · Once','estampado DTF Once Balvanera'],
+  ['Estampería · Villa Crespo / Almagro','estampería textil Villa Crespo Almagro'],
+  ['Bordado de gorras · CABA','bordado industrial gorras CABA'],
+  ['DF Stampa · Mataderos','DF Stampa Mataderos'],
+];
+
+const blank = () => ({ status:'pendiente', minimo:'', precioRemera:'', precioBuzo:'', plazo:'', calidad:0, notas:'', msg:null, follow:'recordatorio' });
+
+let state = load();
+let fStatus = 'todos', fType = 'todos', sortKey = null, sortDir = 1;
+
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.version === 1) return s;
+  }catch(e){}
+  return { version:1, list: SEED.map(p => ({...p, ...blank()})) };
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(/[^\d.,]/g,'').replace(/\./g,'').replace(',','.')); return isNaN(n) ? null : n; };
+const ars = n => n == null ? '' : '$ ' + n.toLocaleString('es-AR');
+const normWa = v => {
+  let d = String(v||'').replace(/\D/g,'');
+  if (!d) return '';
+  if (d.startsWith('0')) d = d.slice(1);
+  if (d.length === 10) d = '549' + d;          // 11 2345 6789
+  else if (d.startsWith('54') && d[2] !== '9') d = '549' + d.slice(2);
+  return d;
+};
+const prettyWa = d => d ? '+' + d.replace(/^549(\d{2})(\d{4})(\d{4})$/, '54 9 $1 $2-$3') : '';
+const msgOf = p => p.msg ?? TEMPLATES[p.type](p.name);
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove('show'), 1800); };
+async function copy(text, ok='Copiado'){
+  try{ await navigator.clipboard.writeText(text); toast(ok); return true; }
+  catch(e){ toast('No se pudo copiar: seleccioná el texto y copialo a mano'); return false; }
+}
+const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+/* ---------- tabla ---------- */
+const COLS = [
+  ['name','Proveedor', p => esc(p.name), null],
+  ['type','Tipo', p => esc(TYPES[p.type]), null],
+  ['status','Estado', p => `<span class="pill st-${p.status}">${esc(STATUSES.find(s=>s[0]===p.status)[1])}</span>`, null],
+  ['minimo','Mínimo', p => esc(p.minimo), p => num(p.minimo), 'min'],
+  ['precioRemera','Remera', p => ars(num(p.precioRemera)), p => num(p.precioRemera), 'min'],
+  ['precioBuzo','Buzo', p => ars(num(p.precioBuzo)), p => num(p.precioBuzo), 'min'],
+  ['plazo','Plazo (días)', p => esc(p.plazo), p => num(p.plazo), 'min'],
+  ['calidad','Calidad', p => p.calidad ? '★'.repeat(p.calidad) : '', p => p.calidad || null, 'max'],
+];
+function renderTable(){
+  const rows = state.list.filter(p => p.status !== 'descartado');
+  const best = {};
+  COLS.forEach(([k,,,val,dir]) => {
+    if (!dir) return;
+    const vals = rows.map(val).filter(v => v != null);
+    if (vals.length > 1) best[k] = dir === 'min' ? Math.min(...vals) : Math.max(...vals);
+  });
+  let sorted = [...rows];
+  if (sortKey){
+    const col = COLS.find(c => c[0] === sortKey);
+    const val = col[3] || (p => String(p[sortKey]).toLowerCase());
+    sorted.sort((a,b) => {
+      const va = val(a), vb = val(b);
+      if (va == null) return 1; if (vb == null) return -1;
+      return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir;
+    });
+  }
+  $('#tbl').innerHTML =
+    '<thead><tr>' + COLS.map(([k,l]) => `<th data-k="${k}">${l}${sortKey===k ? (sortDir>0?' ↑':' ↓') : ''}</th>`).join('') + '<th>Notas</th></tr></thead><tbody>' +
+    sorted.map(p => '<tr>' + COLS.map(([k,,show,val]) => {
+      const html = show(p);
+      const isBest = val && best[k] != null && val(p) === best[k];
+      return `<td class="${isBest?'best':''}">${html || '<span class="empty">—</span>'}</td>`;
+    }).join('') + `<td>${esc((p.notas||'').slice(0,40)) || '<span class="empty">—</span>'}</td></tr>`).join('') +
+    '</tbody>';
+  document.querySelectorAll('#tbl th[data-k]').forEach(th => th.onclick = () => {
+    const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; renderTable();
+  });
+}
+
+/* ---------- filtros ---------- */
+function renderFilters(){
+  const count = f => state.list.filter(f).length;
+  $('#fStatus').innerHTML = [['todos','Todos']].concat(STATUSES).map(([k,l]) =>
+    `<button class="chip ${fStatus===k?'on':''}" data-s="${k}">${l} (${count(p => k==='todos' || p.status===k)})</button>`).join('');
+  $('#fType').innerHTML = [['todos','Todos los tipos']].concat(Object.entries(TYPES)).map(([k,l]) =>
+    `<button class="chip ${fType===k?'on':''}" data-t="${k}">${l} (${count(p => k==='todos' || p.type===k)})</button>`).join('');
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { fStatus = b.dataset.s; renderAll(); });
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { fType = b.dataset.t; renderAll(); });
+}
+
+/* ---------- tarjetas ---------- */
+function card(p){
+  const wa = normWa(p.wa);
+  const msg = msgOf(p);
+  const fmsg = FOLLOW[p.follow](p.name);
+  const igh = (p.ig||'').replace(/^@/,'');
+  return `
+  <article class="card ${p.status}" data-id="${p.id}">
+    <div class="c-top">
+      <div>
+        <div class="c-name">${esc(p.name)}</div>
+        <div class="c-zone">${esc(p.zone || '')}</div>
+      </div>
+      <div class="c-tags">
+        <span class="tag">${esc(TYPES[p.type])}</span>
+        <select data-f="status" aria-label="Estado">${STATUSES.map(([k,l]) => `<option value="${k}" ${p.status===k?'selected':''}>${l}</option>`).join('')}</select>
+      </div>
+    </div>
+    ${p.info ? `<p class="c-info">${esc(p.info)}</p>` : ''}
+
+    <textarea data-f="msg" aria-label="Mensaje">${esc(msg)}</textarea>
+    <div class="row">
+      <button class="btn" data-a="copy">Copiar mensaje</button>
+      <a class="btn red ${wa?'':'off'}" target="_blank" rel="noreferrer" href="${wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : '#'}" data-a="sent" data-link="wa">WhatsApp con el mensaje</a>
+      <a class="btn ${igh?'':'off'}" target="_blank" rel="noreferrer" href="${igh ? 'https://ig.me/m/'+encodeURIComponent(igh) : '#'}" data-a="ig">Instagram @${esc(igh||'—')}</a>
+      <a class="btn ${p.email?'':'off'}" href="${p.email ? `mailto:${p.email}?subject=${encodeURIComponent('Consulta de '+ME.brand+' — estampado y prendas')}&body=${encodeURIComponent(msg)}` : '#'}" data-a="sent" data-link="mail">Correo</a>
+      <a class="btn ${p.tel?'':'off'}" href="${p.tel ? 'tel:'+p.tel : '#'}">Llamar</a>
+      <a class="btn" target="_blank" rel="noreferrer" href="${mapsUrl(p.name + ' ' + (p.zone||'CABA'))}">Ver en Maps</a>
+      ${p.web ? `<a class="btn ghost" target="_blank" rel="noreferrer" href="${esc(p.web)}">Web ↗</a>` : ''}
+      ${p.msg != null ? `<button class="btn ghost" data-a="restore">Restaurar mensaje</button>` : ''}
+    </div>
+    <p class="contact-text">${[wa && 'WA '+prettyWa(wa), p.tel && 'Tel '+p.tel, p.email, igh && '@'+igh].filter(Boolean).map(esc).join(' · ') || 'Sin contacto cargado'}</p>
+
+    <div class="box follow">
+      <h3>Seguimiento
+        <select data-f="follow" style="margin-left:8px">
+          <option value="recordatorio" ${p.follow==='recordatorio'?'selected':''}>No respondió</option>
+          <option value="muestra" ${p.follow==='muestra'?'selected':''}>Pedir muestra</option>
+        </select>
+      </h3>
+      <textarea readonly style="min-height:90px">${esc(fmsg)}</textarea>
+      <div class="row">
+        <button class="btn" data-a="copyfollow">Copiar seguimiento</button>
+        <a class="btn red ${wa?'':'off'}" target="_blank" rel="noreferrer" href="${wa ? `https://wa.me/${wa}?text=${encodeURIComponent(fmsg)}` : '#'}">WhatsApp con el seguimiento</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Lo que te respondieron</h3>
+      <div class="grid">
+        <label>Mínimo (unidades)<input data-f="minimo" value="${esc(p.minimo)}" placeholder="1"></label>
+        <label>Precio remera<input data-f="precioRemera" value="${esc(p.precioRemera)}" placeholder="$"></label>
+        <label>Precio buzo<input data-f="precioBuzo" value="${esc(p.precioBuzo)}" placeholder="$"></label>
+        <label>Plazo (días)<input data-f="plazo" value="${esc(p.plazo)}" placeholder="5"></label>
+        <label>Calidad de la muestra
+          <span class="stars">${[1,2,3,4,5].map(i => `<button type="button" data-star="${i}" class="${i<=p.calidad?'on':''}" aria-label="${i} estrellas">★</button>`).join('')}</span>
+        </label>
+      </div>
+      <label style="margin-top:10px">Notas<input data-f="notas" value="${esc(p.notas)}" placeholder="Ej: buena onda, cobran el envío aparte, el DTF quedó brillante"></label>
+    </div>
+
+    <details class="edit">
+      <summary>Editar contacto</summary>
+      <div class="grid" style="margin-top:10px">
+        <label>WhatsApp<input data-f="wa" value="${esc(wa)}" placeholder="11 2345-6789"></label>
+        <label>Teléfono<input data-f="tel" value="${esc(p.tel)}"></label>
+        <label>Instagram<input data-f="ig" value="${esc(igh)}" placeholder="usuario"></label>
+        <label>Correo<input data-f="email" value="${esc(p.email)}"></label>
+        <label>Zona<input data-f="zone" value="${esc(p.zone)}"></label>
+      </div>
+      ${p.custom ? '<div class="row"><button class="btn ghost" data-a="delete">Borrar este proveedor</button></div>' : ''}
+    </details>
+  </article>`;
+}
+
+function renderCards(){
+  const list = state.list.filter(p => (fStatus==='todos' || p.status===fStatus) && (fType==='todos' || p.type===fType));
+  $('#cards').innerHTML = list.length ? list.map(card).join('') : '<p class="sub">No hay proveedores con ese filtro.</p>';
+}
+
+function renderAll(){ renderFilters(); renderTable(); renderCards(); }
+
+const find = el => state.list.find(p => p.id === el.closest('.card').dataset.id);
+const RERENDER = new Set(['status','follow','wa','tel','ig','email','zone']);
+
+$('#cards').addEventListener('input', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const p = find(e.target);
+  if (f === 'msg') { p.msg = e.target.value; updateLinks(e.target.closest('.card'), p); }
+  else if (!RERENDER.has(f)) { p[f] = e.target.value; save(); renderTable(); return; }
+  save();
+});
+$('#cards').addEventListener('change', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const p = find(e.target);
+  if (RERENDER.has(f)) { p[f] = f === 'wa' ? normWa(e.target.value) : f === 'ig' ? e.target.value.replace(/^@/,'').trim() : e.target.value.trim(); save(); renderAll(); }
+});
+function updateLinks(cardEl, p){
+  // al editar el mensaje, los botones mandan el texto nuevo
+  const msg = msgOf(p), wa = normWa(p.wa);
+  const w = cardEl.querySelector('[data-link="wa"]');
+  if (wa) w.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+  const m = cardEl.querySelector('[data-link="mail"]');
+  if (p.email) m.href = `mailto:${p.email}?subject=${encodeURIComponent('Consulta de '+ME.brand+' — estampado y prendas')}&body=${encodeURIComponent(msg)}`;
+}
+$('#cards').addEventListener('click', e => {
+  const star = e.target.closest('[data-star]');
+  if (star) { const p = find(star); const v = +star.dataset.star; p.calidad = p.calidad === v ? 0 : v; save(); renderAll(); return; }
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  const p = find(a);
+  const act = a.dataset.a;
+  if (act === 'copy') copy(msgOf(p), 'Mensaje copiado');
+  if (act === 'copyfollow') copy(FOLLOW[p.follow](p.name), 'Seguimiento copiado');
+  if (act === 'ig') { copy(msgOf(p), 'Mensaje copiado: pegalo en el chat de Instagram'); markSent(p); }
+  if (act === 'sent') markSent(p);
+  if (act === 'restore') { p.msg = null; save(); renderAll(); }
+  if (act === 'delete') { state.list = state.list.filter(x => x !== p); save(); renderAll(); }
+});
+function markSent(p){
+  if (p.status === 'pendiente') { p.status = 'enviado'; save(); setTimeout(renderAll, 300); }
+}
+
+/* ---------- agregar, maps, respaldo ---------- */
+$('#addType').innerHTML = Object.entries(TYPES).map(([k,l]) => `<option value="${k}">${l}</option>`).join('');
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  state.list.push({ id: 'c' + Date.now(), custom: true, name: d.name.trim(), type: d.type, zone: d.zone.trim(), info: '',
+    wa: normWa(d.wa), tel: '', email: d.email.trim(), ig: d.ig.replace(/^@/,'').trim(), web: '', ...blank() });
+  save(); e.target.reset(); fStatus = 'todos'; fType = 'todos'; renderAll(); toast('Proveedor agregado');
+});
+$('#maps').innerHTML = MAPS.map(([l,q]) => `<a target="_blank" rel="noreferrer" href="${mapsUrl(q)}">${esc(l)} ↗</a>`).join('');
+$('#backup').onclick = () => copy(JSON.stringify(state), 'Respaldo copiado: pegalo en un archivo o en tus notas');
+$('#showImport').onclick = () => { const b = $('#importBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; };
+$('#doImport').onclick = () => {
+  try{
+    const s = JSON.parse($('#importText').value);
+    if (!s || s.version !== 1 || !Array.isArray(s.list)) throw 0;
+    state = s; save(); renderAll(); $('#importMsg').textContent = 'Respaldo cargado.'; toast('Respaldo cargado');
+  }catch(e){ $('#importMsg').textContent = 'Ese texto no es un respaldo válido.'; }
+};
+$('#reset').onclick = () => {
+  const b = $('#reset');
+  if (b.dataset.armed) { state = { version:1, list: SEED.map(p => ({...p, ...blank()})) }; save(); renderAll(); b.textContent = 'Volver a la lista original'; delete b.dataset.armed; toast('Lista reiniciada'); }
+  else { b.dataset.armed = 1; b.textContent = '¿Seguro? Se borran tus notas. Tocá de nuevo'; setTimeout(() => { b.textContent = 'Volver a la lista original'; delete b.dataset.armed; }, 4000); }
+};
+
+renderAll();
+</script>
+</body>
+</html>

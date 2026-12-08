@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ARTIST, BRAND, CITY, DROP, EMAIL, LINKS, TRACKS, WHATSAPP_NUMBER } from './config.js'
+import { ARTIST, BRAND, CITY, DROP, EMAIL, HANDLES, LINKS, PHRASES, TRACKS, WHATSAPP_NUMBER } from './config.js'
 import { CATEGORIES, COLORS, PRODUCTS, formatARS } from './products.js'
 import Garment from './Garment.jsx'
 
@@ -35,7 +35,7 @@ function Hero() {
   return (
     <header className="hero" ref={ref} onPointerMove={onMove} id="inicio">
       <div className="hero-meta">
-        <span>{DROP}</span><span>{CITY} — AR</span><span>Hecho a pedido</span>
+        <span>{DROP}</span><span>by {ARTIST}</span><span>{CITY} — AR</span><span>Hecho a pedido</span>
       </div>
       <div className="hero-word" aria-hidden="true">
         <span className="hw-outline">{BRAND}</span>
@@ -46,6 +46,10 @@ function Hero() {
         <div className="hero-cta">
           <p>Negro, rojo y gris. No hay stock: cada prenda se hace cuando la pedís.</p>
           <a className="btn btn-red" href="#drop">Ver el drop ↓</a>
+          <div className="hero-social">
+            <a href={LINKS.instagram} target="_blank" rel="noreferrer">IG {HANDLES.instagram} ↗</a>
+            <a href={LINKS.youtube} target="_blank" rel="noreferrer">YT {HANDLES.youtube} ↗</a>
+          </div>
         </div>
       </div>
     </header>
@@ -235,7 +239,9 @@ export default function App() {
         <div className="nav-links">
           <a href="#drop">Drop</a>
           <a href="#proceso">Cómo funciona</a>
-          <a href="#sonido">Sonido</a>
+          <a href="#sonido">{ARTIST}</a>
+          <a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a href={LINKS.youtube} target="_blank" rel="noreferrer">YouTube ↗</a>
         </div>
         <button type="button" className="bag" onClick={() => setOpen(true)}>
           Bolsa <b>{count}</b>
@@ -243,7 +249,7 @@ export default function App() {
       </nav>
 
       <Hero />
-      <Marquee items={['Hecho a pedido', 'Negro', 'Rojo', 'Gris', CITY, DROP]} tone="red" />
+      <Marquee items={[ARTIST, 'Hecho a pedido', BRAND, 'Negro', 'Rojo', 'Gris', ARTIST, DROP]} tone="red" />
 
       <main>
         <section className="drop" id="drop">
@@ -262,6 +268,15 @@ export default function App() {
               <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} onAdd={add} />
             ))}
           </div>
+        </section>
+
+        <section className="phrases" aria-label={`Frases de ${ARTIST}`}>
+          {PHRASES.map((f, i) => (
+            <blockquote key={f} className={i % 2 ? 'alt' : ''}>
+              <p style={{ textWrap: "balance" }}>“{f}”</p>
+              <cite>— {ARTIST}</cite>
+            </blockquote>
+          ))}
         </section>
 
         <section className="process" id="proceso">
@@ -283,15 +298,16 @@ export default function App() {
         <section className="sound" id="sonido">
           <div className="sound-text">
             <p className="kicker">{ARTIST} / {BRAND}</p>
-            <h2>Primero<br />el <em>sonido.</em><br />Después<br />la ropa.</h2>
+            <h2><em>{ARTIST}</em></h2>
+            <p className="sound-sub">Primero el sonido. Después la ropa.</p>
           </div>
           <div className="sound-side">
             <p>{BRAND} es la ropa de {ARTIST}. Blanco y negro, grano, cadena y capucha: la misma estética de los temas, llevada a lo que te ponés.</p>
             <a className="big-link" href={LINKS.youtube} target="_blank" rel="noreferrer">
-              <span>Escuchar en YouTube</span><span>↗</span>
+              <span>YouTube<small>{HANDLES.youtube}</small></span><span>↗</span>
             </a>
             <a className="big-link" href={LINKS.instagram} target="_blank" rel="noreferrer">
-              <span>Seguir en Instagram</span><span>↗</span>
+              <span>Instagram<small>{HANDLES.instagram}</small></span><span>↗</span>
             </a>
           </div>
         </section>
@@ -312,7 +328,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-word" aria-hidden="true">{BRAND}</div>
         <div className="footer-row">
-          <span>© {new Date().getFullYear()} {BRAND} — {CITY}, Argentina</span>
+          <span>© {new Date().getFullYear()} {BRAND} by {ARTIST} — {CITY}, Argentina</span>
           <span>{EMAIL}</span>
           <span>
             <a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>

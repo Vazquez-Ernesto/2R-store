@@ -19,5 +19,11 @@ export const LINKS = {
   instagram: 'https://www.instagram.com/skermo2r/',
 }
 
+// Cómo se muestran tus cuentas
+export const HANDLES = { youtube: '@Skermooficial', instagram: '@skermo2r' }
+
+// Frases que aparecen en grande en la página
+export const PHRASES = ['Si van a matarme, que disparen', 'Thug Life For Life']
+
 export const CITY = 'CABA'
 export const DROP = 'DROP 001'

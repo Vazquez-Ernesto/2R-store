@@ -52,7 +52,7 @@ h2 {
 }
 .logo { font-family: var(--display); font-size: 30px; line-height: 1; display: flex; align-items: baseline; gap: 8px; }
 .logo small { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-.nav-links { display: flex; gap: 28px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+.nav-links { display: flex; gap: 22px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
 .nav-links a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .bag { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; border: 1px solid var(--white); padding: 8px 12px; }
 .bag b { display: inline-block; min-width: 20px; margin-left: 6px; background: var(--white); color: #000; padding: 0 5px; }
@@ -95,6 +95,9 @@ h2 {
 .hero h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 7vw, 108px); line-height: .92; }
 .hero-cta { max-width: 340px; display: grid; gap: 18px; }
 .hero-cta p { color: var(--light); font-size: 17px; }
+.hero-social { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; }
+.hero-social a { color: var(--light); border-bottom: 1px solid var(--red); padding-bottom: 2px; }
+.hero-social a:hover { color: var(--red); }
 
 .btn {
   display: inline-flex; justify-content: center; align-items: center; gap: 8px;
@@ -166,6 +169,14 @@ h2 {
 .btn-add:hover { background: var(--white); color: #000; transform: none; box-shadow: none; }
 .btn-add.done { background: var(--red); border-color: var(--red); color: #000; }
 
+/* ── FRASES ────────────────────────────────────── */
+.phrases { padding: 0 var(--pad) clamp(72px, 10vw, 140px); display: grid; gap: clamp(40px, 6vw, 88px); }
+.phrases blockquote { max-width: 13em; font-size: clamp(48px, 9.5vw, 150px); }
+.phrases blockquote.alt { justify-self: end; text-align: right; }
+.phrases p { font-family: var(--display); text-transform: uppercase; line-height: .9; }
+.phrases blockquote.alt p { font-family: var(--drip); color: var(--red); line-height: 1; }
+.phrases cite { display: block; margin-top: 16px; font-family: var(--mono); font-style: normal; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+
 /* ── PROCESO ───────────────────────────────────── */
 .process { background: var(--red); color: #000; padding: clamp(72px, 10vw, 140px) var(--pad); }
 .process .kicker { color: #000; }
@@ -181,6 +192,10 @@ h2 {
 /* ── SONIDO ────────────────────────────────────── */
 .sound { padding: clamp(72px, 10vw, 140px) var(--pad); display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
 .sound h2 { margin-top: 12px; font-size: clamp(56px, 10vw, 168px); }
+.sound h2 em { font-size: clamp(72px, 15vw, 240px); display: block; line-height: 1; }
+.sound-sub { font-family: var(--display); text-transform: uppercase; font-size: clamp(24px, 3.4vw, 48px); line-height: 1; margin-top: 12px; }
+.big-link small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: none; color: var(--grey); margin-top: 4px; }
+.big-link:hover small { color: #000; }
 .sound-side { display: grid; gap: 0; }
 .sound-side p { color: var(--light); font-size: 18px; margin-bottom: 28px; max-width: 38ch; }
 .big-link { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-top: 1px solid var(--line); font-family: var(--display); font-size: clamp(24px, 3vw, 38px); text-transform: uppercase; transition: padding .2s, background .2s, color .2s; }

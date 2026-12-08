@@ -1,7 +1,69 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ARTIST, BRAND, CITY, DROP, EMAIL, HANDLES, LINKS, PHRASES, TRACKS, WHATSAPP_NUMBER } from './config.js'
+import { Analytics } from '@vercel/analytics/react'
+import { ARTIST, BRAND, CITY, DROP, DROP_ACTIVO, EMAIL, PREVENTA, HANDLES, LINKS, PHRASES, TRACKS, WHATSAPP_NUMBER } from './config.js'
 import { CATEGORIES, COLORS, PRODUCTS, formatARS } from './products.js'
 import Garment from './Garment.jsx'
+
+// ─── Preventa ────────────────────────────────────────────────
+const DROP_PRODUCTS = PRODUCTS.filter((p) => p.drop === DROP_ACTIVO)
+const toDate = (s) => (s ? new Date(s.length <= 16 ? `${s}:00-03:00` : s) : null)
+const APERTURA = toDate(PREVENTA.apertura)
+const CIERRE = toDate(PREVENTA.cierre)
+const fechaAR = (d) =>
+  d.toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false })
+
+function estadoPreventa(now) {
+  if (APERTURA && now < APERTURA) return 'proximamente'
+  if (CIERRE && now >= CIERRE) return 'cerrada'
+  return 'abierta'
+}
+
+function useNow() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    if (!APERTURA && !CIERRE) return
+    const t = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(t)
+  }, [])
+  return now
+}
+
+function Countdown({ to, now }) {
+  const ms = Math.max(0, to - now)
+  const parts = [
+    ['días', Math.floor(ms / 86400000)],
+    ['hs', Math.floor(ms / 3600000) % 24],
+    ['min', Math.floor(ms / 60000) % 60],
+    ['seg', Math.floor(ms / 1000) % 60],
+  ]
+  return (
+    <div className="countdown" role="timer">
+      {parts.map(([l, v]) => (
+        <div key={l}><b>{String(v).padStart(2, '0')}</b><span>{l}</span></div>
+      ))}
+    </div>
+  )
+}
+
+function PreventaBanner({ estado, now }) {
+  const title = { abierta: 'Preventa abierta', proximamente: 'Preventa próximamente', cerrada: 'Preventa cerrada' }[estado]
+  return (
+    <div className={`preventa pv-${estado}`}>
+      <div className="pv-text">
+        <p className="pv-kicker">{DROP} / {DROP_PRODUCTS.length} piezas</p>
+        <h3>{title}</h3>
+        <p>
+          {estado === 'abierta' && (CIERRE ? `Pedís ahora, se produce cuando cierra. Cierra el ${fechaAR(CIERRE)}.` : 'Pedís ahora y se produce para vos.')}
+          {estado === 'proximamente' && `Abre el ${fechaAR(APERTURA)}. Seguí ${HANDLES.instagram} para no perdértela.`}
+          {estado === 'cerrada' && `Ya cerró el ${DROP}. El próximo se anuncia en ${HANDLES.instagram}.`}
+        </p>
+        {PREVENTA.entrega && estado !== 'cerrada' && <p className="pv-entrega">{PREVENTA.entrega}</p>}
+      </div>
+      {estado === 'abierta' && CIERRE && <Countdown to={CIERRE} now={now} />}
+      {estado === 'proximamente' && <Countdown to={APERTURA} now={now} />}
+    </div>
+  )
+}
 
 const STORAGE_KEY = '2r-bolsa-v1'
 
@@ -35,7 +97,7 @@ function Hero() {
   return (
     <header className="hero" ref={ref} onPointerMove={onMove} id="inicio">
       <div className="hero-meta">
-        <span>{DROP}</span><span>by {ARTIST}</span><span>{CITY} — AR</span><span>Hecho a pedido</span>
+        <span>{DROP} · Preventa</span><span>by {ARTIST}</span><span>{CITY} — AR</span><span>Hecho a pedido</span>
       </div>
       <div className="hero-word" aria-hidden="true">
         <span className="hw-outline">{BRAND}</span>
@@ -45,7 +107,7 @@ function Hero() {
         <h1>Ropa urbana<br />que sale de<br /><em>la música.</em></h1>
         <div className="hero-cta">
           <p>Negro, rojo y gris. No hay stock: cada prenda se hace cuando la pedís.</p>
-          <a className="btn btn-red" href="#drop">Ver el drop ↓</a>
+          <a className="btn btn-red" href="#drop">Ver el {DROP.toLowerCase()} ↓</a>
           <div className="hero-social">
             <a href={LINKS.instagram} target="_blank" rel="noreferrer">IG {HANDLES.instagram} ↗</a>
             <a href={LINKS.youtube} target="_blank" rel="noreferrer">YT {HANDLES.youtube} ↗</a>
@@ -56,7 +118,7 @@ function Hero() {
   )
 }
 
-function ProductCard({ product, index, onAdd }) {
+function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
   const [color, setColor] = useState(product.colors[0])
   const [size, setSize] = useState(product.sizes.length === 1 ? product.sizes[0] : null)
   const [warn, setWarn] = useState(false)
@@ -102,8 +164,8 @@ function ProductCard({ product, index, onAdd }) {
         </div>
         {warn && !size && <p className="warn-text">Elegí un talle</p>}
 
-        <button type="button" className={`btn btn-add ${added ? 'done' : ''}`} onClick={add}>
-          {added ? 'En la bolsa ✓' : 'Agregar a la bolsa +'}
+        <button type="button" className={`btn btn-add ${added ? 'done' : ''}`} onClick={add} disabled={!abierta}>
+          {!abierta ? closedLabel : added ? 'En la bolsa ✓' : 'Reservar en preventa +'}
         </button>
       </div>
     </article>
@@ -115,11 +177,12 @@ function buildWhatsAppUrl(cart, total) {
     (i) => `• ${i.qty}x ${i.name} — Talle ${i.size} — ${COLORS[i.color].label} — ${formatARS(i.price * i.qty)}`
   )
   const msg = [
-    `Hola ${BRAND}! Quiero hacer este pedido:`,
+    `Hola ${BRAND}! Quiero hacer este pedido de la preventa ${DROP}:`,
     '',
     ...lines,
     '',
     `Total estimado: ${formatARS(total)}`,
+    ...(PREVENTA.entrega ? [PREVENTA.entrega] : []),
     '',
     'Mi nombre: ',
     'Zona de entrega: ',
@@ -127,7 +190,7 @@ function buildWhatsAppUrl(cart, total) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
 }
 
-function Cart({ open, onClose, cart, setQty, remove }) {
+function Cart({ open, onClose, cart, setQty, remove, abierta, closedLabel }) {
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0)
   useEffect(() => {
     if (!open) return
@@ -174,10 +237,14 @@ function Cart({ open, onClose, cart, setQty, remove }) {
         {cart.length > 0 && (
           <div className="cart-bottom">
             <div className="total"><span>Total estimado</span><strong>{formatARS(total)}</strong></div>
-            <a className="btn btn-red btn-wa" href={buildWhatsAppUrl(cart, total)} target="_blank" rel="noreferrer">
-              Pedir por WhatsApp →
-            </a>
-            <p className="fine">Se abre WhatsApp con tu pedido ya escrito. Ahí coordinamos pago, plazo y envío.</p>
+            {abierta ? (
+              <a className="btn btn-red btn-wa" href={buildWhatsAppUrl(cart, total)} target="_blank" rel="noreferrer">
+                Pedir por WhatsApp →
+              </a>
+            ) : (
+              <span className="btn btn-wa btn-off">{closedLabel}</span>
+            )}
+            <p className="fine">Se abre WhatsApp con tu pedido ya escrito. Ahí coordinamos pago, plazo y envío; se produce cuando confirmás el pago.</p>
           </div>
         )}
       </aside>
@@ -212,9 +279,20 @@ export default function App() {
     document.body.style.overflow = open ? 'hidden' : ''
   }, [open])
 
+  const now = useNow()
+  const estado = estadoPreventa(now)
+  const abierta = estado === 'abierta'
+  const closedLabel = estado === 'proximamente' ? 'Abre pronto' : 'Preventa cerrada'
+
+  // si quedaron en la bolsa prendas que no son de este drop, se sacan
+  useEffect(() => {
+    setCart((prev) => prev.filter((i) => DROP_PRODUCTS.some((p) => p.id === i.id)))
+  }, [])
+
   const count = cart.reduce((s, i) => s + i.qty, 0)
+  const cats = CATEGORIES.filter((c) => c.id === 'todo' || DROP_PRODUCTS.some((p) => p.category === c.id))
   const visible = useMemo(
-    () => PRODUCTS.filter((p) => cat === 'todo' || p.category === cat),
+    () => DROP_PRODUCTS.filter((p) => cat === 'todo' || p.category === cat),
     [cat]
   )
 
@@ -254,18 +332,18 @@ export default function App() {
       <main>
         <section className="drop" id="drop">
           <div className="section-head">
-            <p className="kicker">{DROP} / {PRODUCTS.length} piezas</p>
-            <h2>El drop</h2>
-            <div className="filters" role="group" aria-label="Filtrar por categoría">
-              {CATEGORIES.map((c) => (
+            <h2>{DROP}</h2>
+            <PreventaBanner estado={estado} now={now} />
+            {cats.length > 2 && <div className="filters" role="group" aria-label="Filtrar por categoría">
+              {cats.map((c) => (
                 <button key={c.id} type="button" className={`chip ${cat === c.id ? 'on' : ''}`}
                   aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.label}</button>
               ))}
-            </div>
+            </div>}
           </div>
           <div className="grid">
             {visible.map((p) => (
-              <ProductCard key={p.id} product={p} index={PRODUCTS.indexOf(p)} onAdd={add} />
+              <ProductCard key={p.id} product={p} index={DROP_PRODUCTS.indexOf(p)} onAdd={add} abierta={abierta} closedLabel={closedLabel} />
             ))}
           </div>
         </section>
@@ -340,7 +418,8 @@ export default function App() {
         </div>
       </footer>
 
-      <Cart open={open} onClose={() => setOpen(false)} cart={cart} setQty={setQty} remove={remove} />
+      <Cart open={open} onClose={() => setOpen(false)} cart={cart} setQty={setQty} remove={remove} abierta={abierta} closedLabel={closedLabel} />
+      <Analytics />
     </>
   )
 }

@@ -128,7 +128,7 @@ h2 {
 .chip:hover { border-color: var(--white); }
 .chip.on { background: var(--white); color: #000; border-color: var(--white); }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1px; padding: 1px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; padding: 1px; }
 .card { background: var(--black); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; min-width: 0; }
 .card-art { position: relative; aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center; transition: background .25s; }
 .tone-negro { background: #cfcfcf; }
@@ -168,6 +168,21 @@ h2 {
 .btn-add { width: 100%; margin-top: 4px; }
 .btn-add:hover { background: var(--white); color: #000; transform: none; box-shadow: none; }
 .btn-add.done { background: var(--red); border-color: var(--red); color: #000; }
+
+/* ── PREVENTA ───────────────────────────────────── */
+.preventa { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border: 1px solid var(--red); background: linear-gradient(90deg, rgba(225, 6, 0, .16), transparent 70%); padding: 22px 24px; margin-top: 8px; }
+.preventa.pv-cerrada { border-color: var(--line); background: #111; }
+.pv-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.pv-cerrada .pv-kicker { color: var(--grey); }
+.preventa h3 { font-family: var(--drip); font-weight: 400; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; text-transform: uppercase; margin: 4px 0 6px; }
+.pv-cerrada h3 { font-family: var(--display); color: var(--grey); }
+.pv-text p:not(.pv-kicker) { color: var(--light); max-width: 52ch; }
+.pv-text p.pv-entrega { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-top: 8px; color: var(--white); }
+.countdown { display: flex; gap: 8px; }
+.countdown div { min-width: 68px; border: 1px solid var(--line); background: var(--black); text-align: center; padding: 8px 6px 6px; }
+.countdown b { display: block; font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; }
+.countdown span { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.btn-add:disabled, .btn-off { opacity: .4; cursor: not-allowed; pointer-events: none; }
 
 /* ── FRASES ────────────────────────────────────── */
 .phrases { padding: 0 var(--pad) clamp(72px, 10vw, 140px); display: grid; gap: clamp(40px, 6vw, 88px); }

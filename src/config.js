@@ -26,4 +26,18 @@ export const HANDLES = { youtube: '@Skermooficial', instagram: '@skermo2r' }
 export const PHRASES = ['Si van a matarme, que disparen', 'Thug Life For Life']
 
 export const CITY = 'CABA'
-export const DROP = 'DROP 001'
+
+// ─── DROP Y PREVENTA ─────────────────────────────────────────
+// Qué drop se muestra en la tienda (las prendas tienen drop: '001', '002'...).
+export const DROP_ACTIVO = '001'
+export const DROP = `DROP ${DROP_ACTIVO}`
+
+// Preventa. Fechas en formato 'AAAA-MM-DDTHH:MM' hora de Argentina; null = sin fecha.
+//  - apertura: antes de esta fecha la tienda muestra "Abre en..." y no toma pedidos.
+//  - cierre:   aparece la cuenta regresiva; después de esta fecha no toma más pedidos.
+//  - entrega:  texto libre que se muestra y va en el mensaje de WhatsApp (o null).
+export const PREVENTA = {
+  apertura: null,
+  cierre: null,
+  entrega: null, // ej: 'Entregas desde el 10 de enero'
+}

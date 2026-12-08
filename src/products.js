@@ -3,6 +3,7 @@
 //
 // type:  'tee' | 'hoodie' | 'cap' | 'beanie' | 'bucket' | 'jogger'  (define el dibujo)
 // print: 'logo' | 'big' | 'stripe'                        (define la estampa)
+// drop:  en qué drop sale ('001' se ve ahora; '002' queda guardada para el próximo)
 
 export const COLORS = {
   negro: { label: 'Negro', hex: '#0d0d0d' },
@@ -21,23 +22,23 @@ export const CATEGORIES = [
 ]
 
 export const PRODUCTS = [
-  { id: 'tee-clasica', name: 'Remera Thug Life', category: 'remeras', type: 'tee', print: 'logo',
+  { id: 'tee-clasica', drop: '001', name: 'Remera Thug Life', category: 'remeras', type: 'tee', print: 'logo',
     price: 28000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · algodón pesado' },
-  { id: 'hoodie-heavy', name: 'Hoodie Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
+  { id: 'hoodie-heavy', drop: '001', name: 'Hoodie Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
     price: 65000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Frisa · capucha doble' },
-  { id: 'tee-bloque', name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
+  { id: 'tee-bloque', drop: '002', name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
     price: 30000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Oversize · estampa XL' },
-  { id: 'gorra', name: 'Gorra Bordada', category: 'gorras', type: 'cap', print: 'logo',
+  { id: 'gorra', drop: '002', name: 'Gorra Bordada', category: 'gorras', type: 'cap', print: 'logo',
     price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · bordado' },
-  { id: 'jogger', name: 'Jogger Línea', category: 'pantalones', type: 'jogger', print: 'stripe',
+  { id: 'jogger', drop: '002', name: 'Jogger Línea', category: 'pantalones', type: 'jogger', print: 'stripe',
     price: 48000, sizes: ROPA, colors: ['gris', 'negro'], note: 'Frisa · puño elástico' },
-  { id: 'hoodie-franja', name: 'Hoodie Secuencias', category: 'hoodies', type: 'hoodie', print: 'stripe',
+  { id: 'hoodie-franja', drop: '002', name: 'Hoodie Secuencias', category: 'hoodies', type: 'hoodie', print: 'stripe',
     price: 68000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Frisa · corte boxy' },
-  { id: 'beanie', name: 'Beanie', category: 'gorras', type: 'beanie', print: 'logo',
+  { id: 'beanie', drop: '002', name: 'Beanie', category: 'gorras', type: 'beanie', print: 'logo',
     price: 16000, sizes: ['Único'], colors: ['rojo', 'negro', 'gris'], note: 'Tejido · doblez alto' },
-  { id: 'piluso', name: 'Piluso', category: 'gorras', type: 'bucket', print: 'logo',
+  { id: 'piluso', drop: '001', name: 'Piluso', category: 'gorras', type: 'bucket', print: 'logo',
     price: 24000, sizes: ['Único'], colors: ['negro', 'gris'], note: 'Gabardina · ala corta' },
-  { id: 'cargo', name: 'Cargo Negro', category: 'pantalones', type: 'jogger', print: 'logo',
+  { id: 'cargo', drop: '002', name: 'Cargo Negro', category: 'pantalones', type: 'jogger', print: 'logo',
     price: 55000, sizes: ROPA, colors: ['negro', 'gris'], note: 'Gabardina · corte ancho' },
 ]
 

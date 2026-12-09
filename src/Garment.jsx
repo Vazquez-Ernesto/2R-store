@@ -9,13 +9,14 @@ const ART_MM = {
   inevitable: [297, 212], secuencias: [297, 205], gorra: [70, 28], jogger: [38, 300],
 }
 // Dónde va cada estampa en el dibujo (unidades del viewBox de 200) y cuántos mm mide 1 unidad.
+// (escala exagerada a propósito para que se lean en la tienda; la real es ~5.8 mm por unidad)
 const ART_PLACE = {
-  tee: { back: { top: 44 }, front: { top: 52 }, mm: 5.8 },
-  hoodie: { back: { top: 64 }, front: { top: 88 }, mm: 5.8 },
-  bucket: { front: { top: 66 }, mm: 2.4 },
-  cap: { front: { top: 76, x: 96 }, mm: 1.4 },
-  beanie: { front: { top: 132 }, mm: 2.4 },
-  jogger: { front: { top: 40, x: 62 }, mm: 4.2 },
+  tee: { back: { top: 40 }, front: { top: 48 }, mm: 4.1 },
+  hoodie: { back: { top: 58 }, front: { top: 86 }, mm: 4.1 },
+  bucket: { front: { top: 62 }, mm: 1.9 },
+  cap: { front: { top: 72, x: 96 }, mm: 1.1 },
+  beanie: { front: { top: 128 }, mm: 1.9 },
+  jogger: { front: { top: 34, x: 64 }, mm: 3.3 },
 }
 const BASE = import.meta.env.BASE_URL
 

@@ -3,15 +3,27 @@ import { COLORS } from './products.js'
 // Maquetas de prendas dibujadas en SVG. Cuando tengas fotos reales,
 // reemplazá <Garment /> por un <img /> en ProductCard.
 
+// Estampas reales (public/estampas/<nombre>-<color>.png) y su tamaño de impresión en mm.
+const ART_MM = { logo: [100, 82], 'thug-life': [297, 404], catarsis: [297, 344], piluso: [55, 48] }
+// Dónde va cada estampa en el dibujo (unidades del viewBox de 200) y cuántos mm mide 1 unidad.
+const ART_PLACE = {
+  tee: { back: { top: 44 }, front: { top: 52 }, mm: 5.8 },
+  hoodie: { back: { top: 64 }, front: { top: 88 }, mm: 5.8 },
+  bucket: { front: { top: 66 }, mm: 2.4 },
+}
+const BASE = import.meta.env.BASE_URL
+
 const SHAPES = {
   tee: {
     body: 'M70 30 L50 38 L16 64 L34 94 L52 82 L52 176 L148 176 L148 82 L166 94 L184 64 L150 38 L130 30 Q100 52 70 30 Z',
-    extra: () => <path d="M70 30 Q100 52 130 30" className="g-line" />,
+    extra: (view) => view !== 'back' && <path d="M70 30 Q100 52 130 30" className="g-line" />,
     print: { x: 100, y: 112 },
   },
   hoodie: {
     body: 'M68 38 L44 48 L12 124 L36 134 L54 94 L54 180 L146 180 L146 94 L164 134 L188 124 L156 48 L132 38 Q100 64 68 38 Z',
-    extra: () => (
+    extra: (view) => view === 'back' ? (
+      <path d="M68 38 Q100 0 132 38 Q100 52 68 38 Z" className="g-part" />
+    ) : (
       <>
         <path d="M68 38 Q100 2 132 38 Q100 64 68 38 Z" className="g-part" />
         <path d="M72 138 L128 138 L136 166 L64 166 Z" className="g-line" />
@@ -65,7 +77,7 @@ const SHAPES = {
   },
 }
 
-export default function Garment({ type, color, print }) {
+export default function Garment({ type, color, print, art, view = 'front' }) {
   const shape = SHAPES[type]
   const fill = COLORS[color].hex
   // la estampa contrasta con la tela
@@ -82,24 +94,32 @@ export default function Garment({ type, color, print }) {
         <clipPath id={clip}><path d={shape.body} /></clipPath>
       </defs>
       <path d={shape.body} className="g-body" />
-      {print === 'stripe' && (
+      {!art && print === 'stripe' && (
         <g clipPath={`url(#${clip})`}>
           {type === 'jogger'
             ? <path d="M56 22 L44 172 M144 22 L156 172" stroke={ink2} strokeWidth="9" fill="none" />
             : <><rect x="0" y="96" width="200" height="16" fill={ink} /><rect x="0" y="116" width="200" height="5" fill={ink2} /></>}
         </g>
       )}
-      {shape.extra()}
-      {print === 'big' && (
+      {shape.extra(view)}
+      {art && art[view] && (() => {
+        const name = art[view]
+        const place = ART_PLACE[type]
+        const [wmm, hmm] = ART_MM[name]
+        const w = wmm / place.mm, h = hmm / place.mm
+        const variant = name === 'piluso' ? 'negro' : color
+        return <image href={`${BASE}estampas/${name}-${variant}.png`} x={100 - w / 2} y={place[view].top} width={w} height={h} />
+      })()}
+      {!art && print === 'big' && (
         <text x={p.x} y={p.y + 26} textAnchor="middle" className="g-print" fontSize="62" fill={ink}>2R</text>
       )}
-      {print === 'logo' && (
+      {!art && print === 'logo' && (
         <g transform={`translate(${p.x} ${p.y}) scale(${p.scale || 1})`}>
           <rect x="-22" y="-16" width="44" height="30" fill={ink} />
           <text x="0" y="8" textAnchor="middle" className="g-print" fontSize="24" fill={fill}>2R</text>
         </g>
       )}
-      {print === 'stripe' && type !== 'jogger' && (
+      {!art && print === 'stripe' && type !== 'jogger' && (
         <text x={p.x} y={p.y - 22} textAnchor="middle" className="g-print" fontSize="20" fill={ink2}>2R</text>
       )}
     </svg>

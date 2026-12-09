@@ -123,6 +123,7 @@ function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
   const [size, setSize] = useState(product.sizes.length === 1 ? product.sizes[0] : null)
   const [warn, setWarn] = useState(false)
   const [added, setAdded] = useState(false)
+  const [view, setView] = useState(product.art?.back ? 'back' : 'front')
 
   const add = () => {
     if (!size) { setWarn(true); return }
@@ -136,7 +137,14 @@ function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
       <div className={`card-art tone-${color}`}>
         <span className="card-num">{String(index + 1).padStart(2, '0')}</span>
         <span className="card-tag">A pedido</span>
-        <Garment type={product.type} color={color} print={product.print} />
+        <Garment type={product.type} color={color} print={product.print} art={product.art} view={view} />
+        {product.art?.back && (
+          <div className="view-toggle" role="group" aria-label="Vista">
+            {[['back', 'Espalda'], ['front', 'Frente']].map(([v, l]) => (
+              <button key={v} type="button" className={view === v ? 'on' : ''} aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>
+            ))}
+          </div>
+        )}
       </div>
       <div className="card-info">
         <div className="card-head">

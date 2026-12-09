@@ -3,6 +3,7 @@
 //
 // type:  'tee' | 'hoodie' | 'cap' | 'beanie' | 'bucket' | 'jogger'  (define el dibujo)
 // print: 'logo' | 'big' | 'stripe'                        (define la estampa)
+// art:   estampas reales { front, back } (archivos en public/estampas)
 // drop:  en qué drop sale ('001' se ve ahora; '002' queda guardada para el próximo)
 
 export const COLORS = {
@@ -22,9 +23,9 @@ export const CATEGORIES = [
 ]
 
 export const PRODUCTS = [
-  { id: 'tee-clasica', drop: '001', name: 'Remera Thug Life', category: 'remeras', type: 'tee', print: 'logo',
+  { id: 'tee-clasica', drop: '001', art: { front: 'logo', back: 'thug-life' }, name: 'Remera Thug Life', category: 'remeras', type: 'tee', print: 'logo',
     price: 28000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · algodón pesado' },
-  { id: 'hoodie-heavy', drop: '001', name: 'Hoodie Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
+  { id: 'hoodie-heavy', drop: '001', art: { front: 'logo', back: 'catarsis' }, name: 'Hoodie Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
     price: 65000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Frisa · capucha doble' },
   { id: 'tee-bloque', drop: '002', name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
     price: 30000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Oversize · estampa XL' },
@@ -36,7 +37,7 @@ export const PRODUCTS = [
     price: 68000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Frisa · corte boxy' },
   { id: 'beanie', drop: '002', name: 'Beanie', category: 'gorras', type: 'beanie', print: 'logo',
     price: 16000, sizes: ['Único'], colors: ['rojo', 'negro', 'gris'], note: 'Tejido · doblez alto' },
-  { id: 'piluso', drop: '001', name: 'Piluso', category: 'gorras', type: 'bucket', print: 'logo',
+  { id: 'piluso', drop: '001', art: { front: 'piluso' }, name: 'Piluso', category: 'gorras', type: 'bucket', print: 'logo',
     price: 24000, sizes: ['Único'], colors: ['negro', 'gris'], note: 'Gabardina · ala corta' },
   { id: 'cargo', drop: '002', name: 'Cargo Negro', category: 'pantalones', type: 'jogger', print: 'logo',
     price: 55000, sizes: ROPA, colors: ['negro', 'gris'], note: 'Gabardina · corte ancho' },

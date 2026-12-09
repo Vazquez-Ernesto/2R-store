@@ -169,6 +169,12 @@ h2 {
 .btn-add:hover { background: var(--white); color: #000; transform: none; box-shadow: none; }
 .btn-add.done { background: var(--red); border-color: var(--red); color: #000; }
 
+/* vista frente / espalda */
+.view-toggle { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: flex; background: rgba(10, 10, 10, .85); border: 1px solid #444; }
+.view-toggle button { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 11px; color: var(--light); }
+.view-toggle button:hover { color: var(--white); }
+.view-toggle button.on { background: var(--red); color: #000; font-weight: 700; }
+
 /* ── PREVENTA ───────────────────────────────────── */
 .preventa { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border: 1px solid var(--red); background: linear-gradient(90deg, rgba(225, 6, 0, .16), transparent 70%); padding: 22px 24px; margin-top: 8px; }
 .preventa.pv-cerrada { border-color: var(--line); background: #111; }

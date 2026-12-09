@@ -37,7 +37,7 @@ export const DROP = `DROP ${DROP_ACTIVO}`
 //  - cierre:   aparece la cuenta regresiva; después de esta fecha no toma más pedidos.
 //  - entrega:  texto libre que se muestra y va en el mensaje de WhatsApp (o null).
 export const PREVENTA = {
-  apertura: null,
-  cierre: null,
-  entrega: null, // ej: 'Entregas desde el 10 de enero'
+  apertura: '2027-01-04T20:00',
+  cierre: '2027-01-17T23:59',
+  entrega: 'Entregas desde el 1 de febrero',
 }

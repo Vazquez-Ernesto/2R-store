@@ -4,12 +4,18 @@ import { COLORS } from './products.js'
 // reemplazá <Garment /> por un <img /> en ProductCard.
 
 // Estampas reales (public/estampas/<nombre>-<color>.png) y su tamaño de impresión en mm.
-const ART_MM = { logo: [100, 82], 'thug-life': [297, 404], catarsis: [297, 344], piluso: [55, 48] }
+const ART_MM = {
+  logo: [100, 82], 'thug-life': [297, 404], catarsis: [297, 344], piluso: [55, 48],
+  inevitable: [297, 212], secuencias: [297, 205], gorra: [70, 28], jogger: [38, 300],
+}
 // Dónde va cada estampa en el dibujo (unidades del viewBox de 200) y cuántos mm mide 1 unidad.
 const ART_PLACE = {
   tee: { back: { top: 44 }, front: { top: 52 }, mm: 5.8 },
   hoodie: { back: { top: 64 }, front: { top: 88 }, mm: 5.8 },
   bucket: { front: { top: 66 }, mm: 2.4 },
+  cap: { front: { top: 76, x: 96 }, mm: 1.4 },
+  beanie: { front: { top: 132 }, mm: 2.4 },
+  jogger: { front: { top: 40, x: 62 }, mm: 4.2 },
 }
 const BASE = import.meta.env.BASE_URL
 
@@ -107,8 +113,8 @@ export default function Garment({ type, color, print, art, view = 'front' }) {
         const place = ART_PLACE[type]
         const [wmm, hmm] = ART_MM[name]
         const w = wmm / place.mm, h = hmm / place.mm
-        const variant = name === 'piluso' ? 'negro' : color
-        return <image href={`${BASE}estampas/${name}-${variant}.png`} x={100 - w / 2} y={place[view].top} width={w} height={h} />
+        const x = place[view].x ?? 100
+        return <image href={`${BASE}estampas/${name}-${color}.png`} x={x - w / 2} y={place[view].top} width={w} height={h} />
       })()}
       {!art && print === 'big' && (
         <text x={p.x} y={p.y + 26} textAnchor="middle" className="g-print" fontSize="62" fill={ink}>2R</text>

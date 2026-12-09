@@ -41,6 +41,13 @@ export const PRODUCTS = [
     price: 24000, sizes: ['Único'], colors: ['negro', 'gris'], note: 'Gabardina · ala corta' },
   { id: 'cargo', drop: '002', name: 'Cargo Negro', category: 'pantalones', type: 'jogger', print: 'logo',
     price: 55000, sizes: ROPA, colors: ['negro', 'gris'], note: 'Gabardina · corte ancho' },
+  // DROP 003: remeras de frase (oculto hasta que se active en config.js)
+  { id: 'tee-disparen', drop: '003', art: { front: 'logo', back: 'disparen' }, name: 'Remera Disparen', category: 'remeras', type: 'tee', print: 'big',
+    price: 28000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Oversize · frase en la espalda' },
+  { id: 'tee-escribo', drop: '003', art: { front: 'logo', back: 'escribo' }, name: 'Remera Escribo', category: 'remeras', type: 'tee', print: 'big',
+    price: 28000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · frase en la espalda' },
+  { id: 'tee-sonido', drop: '003', art: { front: 'logo', back: 'primero-el-sonido' }, name: 'Remera Primero el Sonido', category: 'remeras', type: 'tee', print: 'big',
+    price: 28000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Oversize · frase en la espalda' },
 ]
 
 export const formatARS = (n) =>

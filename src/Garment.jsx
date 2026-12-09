@@ -7,6 +7,7 @@ import { COLORS } from './products.js'
 const ART_MM = {
   logo: [100, 82], 'thug-life': [297, 404], catarsis: [297, 344], piluso: [55, 48],
   inevitable: [297, 212], secuencias: [297, 205], gorra: [70, 28], jogger: [38, 300],
+  disparen: [297, 362], escribo: [297, 321], 'primero-el-sonido': [297, 358],
 }
 // Dónde va cada estampa en el dibujo (unidades del viewBox de 200) y cuántos mm mide 1 unidad.
 // (escala exagerada a propósito para que se lean en la tienda; la real es ~5.8 mm por unidad)

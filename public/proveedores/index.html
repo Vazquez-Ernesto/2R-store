@@ -256,7 +256,10 @@ const RONDA_3 = {
   estampame: { precioBuzo:'35000', pisar:['precioBuzo'],
     notas:'11/12 (9:47): buzo canguro negro con 2 estampas: $35.000 + IVA. Falta: cuánto cobran solo por estampar si llevo prendas.' },
 };
-const RONDAS = [['resp-2026-12-09', RONDA_1], ['resp-2026-12-11', RONDA_2], ['resp-2026-12-11b', RONDA_3]];
+const RONDA_4 = {
+  estampame: { notas:'11/12 (9:47): solo estampar (2 aplicaciones) sobre prendas mías: $15.000 + IVA por prenda. No conviene: prenda lisa + $15.000 cuesta lo mismo que la prenda de ellos, y no se hacen cargo si se arruina.' },
+};
+const RONDAS = [['resp-2026-12-09', RONDA_1], ['resp-2026-12-11', RONDA_2], ['resp-2026-12-11b', RONDA_3], ['resp-2026-12-11c', RONDA_4]];
 const ORDEN = ['pendiente','enviado','respondio','muestra','elegido'];
 function aplicarRespuestas(st){
   st.aplicadas = st.aplicadas || [];

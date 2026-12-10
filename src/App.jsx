@@ -331,6 +331,15 @@ const FAQ = [
   ['¿Y si no sé mi talle?', 'Escribinos y te pasamos las medidas de cada prenda antes de producirla.'],
 ]
 
+// Acceso interno: 5 toques seguidos sobre el "2R" grande del pie llevan a /proveedores/
+let taps = 0, tapTimer
+function secretTap() {
+  taps += 1
+  clearTimeout(tapTimer)
+  tapTimer = setTimeout(() => { taps = 0 }, 1500)
+  if (taps >= 5) { taps = 0; window.location.href = '/proveedores/' }
+}
+
 export default function App() {
   const [cart, setCart] = useState(loadCart)
   const [open, setOpen] = useState(false)
@@ -472,7 +481,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div className="footer-word" aria-hidden="true">{BRAND}</div>
+        <div className="footer-word" aria-hidden="true" onClick={secretTap}>{BRAND}</div>
         <div className="footer-row">
           <span>© {new Date().getFullYear()} {BRAND} by {ARTIST} — {CITY}, Argentina</span>
           <span>{EMAIL}</span>
@@ -480,8 +489,6 @@ export default function App() {
             <a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
             {' · '}
             <a href={LINKS.youtube} target="_blank" rel="noreferrer">YouTube</a>
-            {' · '}
-            <a href="/proveedores/">Proveedores</a>
           </span>
         </div>
       </footer>

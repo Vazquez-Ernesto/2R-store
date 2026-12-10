@@ -252,7 +252,11 @@ const RONDA_2 = {
   estampame: { status:'respondio', precioRemera:'24000', pisar:['precioRemera'],
     notas:'11/12: cotización con los diseños: $24.000 + IVA por remera con 2 estampas (pecho + espalda). Sin IVA si señás por Mercado Pago y pagás el resto en efectivo (sin factura). OJO: solo tienen corte CLÁSICO unisex y de dama, NO oversize. Falta precio del buzo.' },
 };
-const RONDAS = [['resp-2026-12-09', RONDA_1], ['resp-2026-12-11', RONDA_2]];
+const RONDA_3 = {
+  estampame: { precioBuzo:'35000', pisar:['precioBuzo'],
+    notas:'11/12 (9:47): buzo canguro negro con 2 estampas: $35.000 + IVA. Falta: cuánto cobran solo por estampar si llevo prendas.' },
+};
+const RONDAS = [['resp-2026-12-09', RONDA_1], ['resp-2026-12-11', RONDA_2], ['resp-2026-12-11b', RONDA_3]];
 const ORDEN = ['pendiente','enviado','respondio','muestra','elegido'];
 function aplicarRespuestas(st){
   st.aplicadas = st.aplicadas || [];

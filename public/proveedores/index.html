@@ -233,8 +233,7 @@ const blank = () => ({ status:'pendiente', minimo:'', precioRemera:'', precioBuz
 
 // Respuestas que llegaron por WhatsApp (09/12/2026). Se cargan una sola vez en lo que ya tenías:
 // solo completan campos vacíos y nunca bajan un estado que ya avanzaste (ej. "Elegido").
-const RESP_TAG = 'resp-2026-12-09';
-const RESPUESTAS = {
+const RONDA_1 = {
   fl: { status:'respondio', minimo:'1',
     notas:'09/12: "el mínimo de venta es 1 remera". Falta precio de remera y buzo con estampa (les mandé los diseños).' },
   nova: { status:'enviado',
@@ -248,22 +247,36 @@ const RESPUESTAS = {
   remanija: { status:'descartado', minimo:'30',
     notas:'09/12 (Gastón): solo mayorista, mínimo 30 prendas por modelo. Para cuando haya volumen.' },
 };
+// Ronda 2 (11/12/2026). "pisar": campos que se reemplazan aunque ya tengan algo (precio exacto).
+const RONDA_2 = {
+  estampame: { status:'respondio', precioRemera:'24000', pisar:['precioRemera'],
+    notas:'11/12: cotización con los diseños: $24.000 + IVA por remera con 2 estampas (pecho + espalda). Sin IVA si señás por Mercado Pago y pagás el resto en efectivo (sin factura). OJO: solo tienen corte CLÁSICO unisex y de dama, NO oversize. Falta precio del buzo.' },
+};
+const RONDAS = [['resp-2026-12-09', RONDA_1], ['resp-2026-12-11', RONDA_2]];
 const ORDEN = ['pendiente','enviado','respondio','muestra','elegido'];
 function aplicarRespuestas(st){
   st.aplicadas = st.aplicadas || [];
-  if (st.aplicadas.includes(RESP_TAG)) return false;
+  let cambio = false;
+  for (const [tag, datos] of RONDAS){
+    if (st.aplicadas.includes(tag)) continue;
+    aplicarRonda(st, datos); st.aplicadas.push(tag); cambio = true;
+  }
+  return cambio;
+}
+function aplicarRonda(st, datos){
   for (const p of st.list){
-    const r = RESPUESTAS[p.id]; if (!r) continue;
+    const r = datos[p.id]; if (!r) continue;
+    const pisar = r.pisar || [];
     for (const [k,v] of Object.entries(r)){
+      if (k === 'pisar') continue;
       if (k === 'status'){
         if (p.status === 'elegido' || p.status === 'descartado') continue;
         if (v === 'descartado' || ORDEN.indexOf(v) > ORDEN.indexOf(p.status)) p.status = v;
       } else if (k === 'notas'){
         if (!String(p.notas||'').includes(v)) p.notas = p.notas ? p.notas + '\n' + v : v;
-      } else if (!p[k]) p[k] = v;
+      } else if (!p[k] || pisar.includes(k)) p[k] = v;
     }
   }
-  st.aplicadas.push(RESP_TAG); return true;
 }
 let state = load();
 if (aplicarRespuestas(state)) save();

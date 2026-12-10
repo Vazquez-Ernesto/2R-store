@@ -262,7 +262,11 @@ const RONDA_4 = {
 const RONDA_5 = {
   estampame: { notas:'GORRAS: hacen gorra de poliéster o trucker estampada a $8.000-10.000 + IVA (se vende a $22.000). Preguntar: color negro, visera curva, y si hacen piluso y jogger ("otros productos textiles").' },
 };
-const RONDAS = [['resp-2026-12-09', RONDA_1], ['resp-2026-12-11', RONDA_2], ['resp-2026-12-11b', RONDA_3], ['resp-2026-12-11c', RONDA_4], ['resp-2026-12-11d', RONDA_5]];
+const RONDA_6 = {
+  estampame: { status:'muestra',
+    notas:'11/12 9:56: PEDIDO DE MUESTRAS ENVIADO: 1 remera M (Thug Life + logo pecho), 1 buzo canguro L (Catarsis + logo pecho), 1 gorra negra cerrada (SKERMO). Seña por MP, resto en efectivo. Estimado ~$69.000 sin IVA. Esperando total y plazo.' },
+};
+const RONDAS = [['resp-2026-12-09', RONDA_1], ['resp-2026-12-11', RONDA_2], ['resp-2026-12-11b', RONDA_3], ['resp-2026-12-11c', RONDA_4], ['resp-2026-12-11d', RONDA_5], ['resp-2026-12-11e', RONDA_6]];
 const ORDEN = ['pendiente','enviado','respondio','muestra','elegido'];
 function aplicarRespuestas(st){
   st.aplicadas = st.aplicadas || [];

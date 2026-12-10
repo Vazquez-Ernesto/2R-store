@@ -223,7 +223,43 @@ const MAPS = [
 
 const blank = () => ({ status:'pendiente', minimo:'', precioRemera:'', precioBuzo:'', plazo:'', calidad:0, notas:'', msg:null, follow:'recordatorio' });
 
+
+// Respuestas que llegaron por WhatsApp (09/12/2026). Se cargan una sola vez en lo que ya tenías:
+// solo completan campos vacíos y nunca bajan un estado que ya avanzaste (ej. "Elegido").
+const RESP_TAG = 'resp-2026-12-09';
+const RESPUESTAS = {
+  fl: { status:'respondio', minimo:'1',
+    notas:'09/12: "el mínimo de venta es 1 remera". Falta precio de remera y buzo con estampa (les mandé los diseños).' },
+  nova: { status:'enviado',
+    notas:'08/12: solo respuesta automática. Atienden lun a vie de 9 a 17. Esperar al asesor.' },
+  rc: { status:'respondio', minimo:'1', plazo:'3-4 días',
+    notas:'09/12 (Thiago): sin mínimo. Film DTF $11.000 el metro (57 cm x 1 m): entran ~2 espaldas + ~20 logos de pecho, o sea ~$5.500-6.000 de film por remera. Tienen prendas propias o llevás las tuyas. FALTA: precio de aplicación por prenda y de prendas lisas.' },
+  estampame: { status:'respondio', minimo:'1', precioRemera:'29040', precioBuzo:'38720',
+    notas:'09/12: sin mínimos; plazo según cantidad. Remera 100% algodón mercerizado 30/1: $16.000-24.000 + IVA según diseño. Buzo cuello redondo o canguro: $26.000-32.000 + IVA. Gorra poliéster/trucker: $8.000-10.000 + IVA. Precios cargados = el más caro con IVA (peor caso). Estampan sobre prendas tuyas pero NO se hacen cargo si se arruinan. FALTA: cotización exacta con los diseños.' },
+  digitaltex: { status:'descartado',
+    notas:'09/12: solo imprimen la lámina de DTF. No proveen remeras ni aplican el film en la prenda.' },
+  remanija: { status:'descartado', minimo:'30',
+    notas:'09/12 (Gastón): solo mayorista, mínimo 30 prendas por modelo. Para cuando haya volumen.' },
+};
+const ORDEN = ['pendiente','enviado','respondio','muestra','elegido'];
+function aplicarRespuestas(st){
+  st.aplicadas = st.aplicadas || [];
+  if (st.aplicadas.includes(RESP_TAG)) return false;
+  for (const p of st.list){
+    const r = RESPUESTAS[p.id]; if (!r) continue;
+    for (const [k,v] of Object.entries(r)){
+      if (k === 'status'){
+        if (p.status === 'elegido' || p.status === 'descartado') continue;
+        if (v === 'descartado' || ORDEN.indexOf(v) > ORDEN.indexOf(p.status)) p.status = v;
+      } else if (k === 'notas'){
+        if (!String(p.notas||'').includes(v)) p.notas = p.notas ? p.notas + '\n' + v : v;
+      } else if (!p[k]) p[k] = v;
+    }
+  }
+  st.aplicadas.push(RESP_TAG); return true;
+}
 let state = load();
+if (aplicarRespuestas(state)) save();
 let fStatus = 'todos', fType = 'todos', sortKey = null, sortDir = 1;
 
 function load(){

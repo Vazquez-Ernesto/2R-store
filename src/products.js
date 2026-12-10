@@ -24,11 +24,11 @@ export const CATEGORIES = [
 
 export const PRODUCTS = [
   { id: 'tee-clasica', drop: '001', art: { front: 'logo', back: 'thug-life' }, name: 'Remera Thug Life', category: 'remeras', type: 'tee', print: 'logo',
-    price: 28000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · algodón pesado' },
+    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · algodón pesado' },
   { id: 'hoodie-heavy', drop: '001', art: { front: 'logo', back: 'catarsis' }, name: 'Hoodie Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
     price: 65000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Frisa · capucha doble' },
   { id: 'tee-bloque', drop: '002', art: { front: 'logo', back: 'inevitable' }, name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
-    price: 30000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Oversize · estampa XL' },
+    price: 32000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Oversize · estampa XL' },
   { id: 'gorra', drop: '002', art: { front: 'gorra' }, name: 'Gorra Bordada', category: 'gorras', type: 'cap', print: 'logo',
     price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · bordado' },
   { id: 'jogger', drop: '002', art: { front: 'jogger' }, name: 'Jogger Línea', category: 'pantalones', type: 'jogger', print: 'stripe',
@@ -43,11 +43,11 @@ export const PRODUCTS = [
     price: 55000, sizes: ROPA, colors: ['negro', 'gris'], note: 'Gabardina · corte ancho' },
   // DROP 003: remeras de frase (oculto hasta que se active en config.js)
   { id: 'tee-disparen', drop: '003', art: { front: 'logo', back: 'disparen' }, name: 'Remera Disparen', category: 'remeras', type: 'tee', print: 'big',
-    price: 28000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Oversize · frase en la espalda' },
+    price: 32000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Oversize · frase en la espalda' },
   { id: 'tee-escribo', drop: '003', art: { front: 'logo', back: 'escribo' }, name: 'Remera Escribo', category: 'remeras', type: 'tee', print: 'big',
-    price: 28000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · frase en la espalda' },
+    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · frase en la espalda' },
   { id: 'tee-sonido', drop: '003', art: { front: 'logo', back: 'primero-el-sonido' }, name: 'Remera Primero el Sonido', category: 'remeras', type: 'tee', print: 'big',
-    price: 28000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Oversize · frase en la espalda' },
+    price: 32000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Oversize · frase en la espalda' },
 ]
 
 export const formatARS = (n) =>

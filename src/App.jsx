@@ -1,3 +1,4 @@
+import { SIZE_GUIDE, ONE_SIZE, HOW_TO, SIZE_TIP } from './sizes.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { ARTIST, BRAND, CITY, DROP, DROP_ACTIVO, EMAIL, PREVENTA, HANDLES, LINKS, PHRASES, TRACKS, WHATSAPP_NUMBER } from './config.js'
@@ -171,12 +172,68 @@ function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
           ))}
         </div>
         {warn && !size && <p className="warn-text">Elegí un talle</p>}
+        <SizeInfo type={product.type} selected={size} />
 
         <button type="button" className={`btn btn-add ${added ? 'done' : ''}`} onClick={add} disabled={!abierta}>
           {!abierta ? closedLabel : added ? 'En la bolsa ✓' : 'Reservar en preventa +'}
         </button>
       </div>
     </article>
+  )
+}
+
+function SizeTable({ guide, selected }) {
+  return (
+    <table className="size-table">
+      <thead><tr><th>Talle</th>{guide.cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+      <tbody>
+        {Object.entries(guide.rows).map(([t, v]) => (
+          <tr key={t} className={t === selected ? 'on' : ''}><td>{t}</td>{v.map((n, i) => <td key={i}>{n}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+function SizeInfo({ type, selected }) {
+  if (ONE_SIZE[type]) return <p className="size-one">Talle único · {ONE_SIZE[type]}</p>
+  const guide = SIZE_GUIDE[type]
+  if (!guide) return null
+  return (
+    <details className="size-info">
+      <summary>Medidas en cm</summary>
+      <SizeTable guide={guide} selected={selected} />
+      <a href="#talles">Cómo medir ↓</a>
+    </details>
+  )
+}
+
+function SizeGuide() {
+  return (
+    <section className="talles" id="talles">
+      <p className="kicker">Medidas reales, en centímetros</p>
+      <h2>Guía de<br />talles</h2>
+      <p className="talles-tip">{SIZE_TIP}</p>
+      <div className="talles-grid">
+        {Object.entries(SIZE_GUIDE).map(([k, g]) => (
+          <div key={k} className="talles-card">
+            <h3>{g.title}</h3>
+            <SizeTable guide={g} />
+          </div>
+        ))}
+        <div className="talles-card">
+          <h3>Accesorios</h3>
+          <ul className="talles-one">
+            <li><b>Piluso</b>{ONE_SIZE.bucket}</li>
+            <li><b>Gorra</b>{ONE_SIZE.cap}</li>
+            <li><b>Beanie</b>{ONE_SIZE.beanie}</li>
+          </ul>
+        </div>
+      </div>
+      <dl className="talles-how">
+        {HOW_TO.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
+    </section>
   )
 }
 
@@ -324,6 +381,7 @@ export default function App() {
         <a href="#inicio" className="logo">{BRAND}<small>by {ARTIST}</small></a>
         <div className="nav-links">
           <a href="#drop">Drop</a>
+          <a href="#talles">Talles</a>
           <a href="#proceso">Cómo funciona</a>
           <a href="#sonido">{ARTIST}</a>
           <a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
@@ -364,6 +422,8 @@ export default function App() {
             </blockquote>
           ))}
         </section>
+
+        <SizeGuide />
 
         <section className="process" id="proceso">
           <p className="kicker">Sin stock / sin sobrantes</p>

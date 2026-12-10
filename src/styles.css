@@ -288,3 +288,24 @@ details p { color: var(--light); padding: 0 0 22px; max-width: 56ch; }
   .marquee-track, .hw-fill { animation: none; }
   .garment, .btn, .cart { transition: none; }
 }
+
+/* ── TALLES ────────────────────────────────────── */
+.size-one { font-family: var(--mono); font-size: 11px; color: var(--grey); letter-spacing: .06em; margin-top: 8px; }
+.size-info { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--grey); }
+.size-info summary { cursor: pointer; font-family: var(--mono); font-size: 11px; font-weight: 400; display: block; padding: 6px 0 0; border: 0; font-family: var(--mono); font-size: 11px; display: block; padding: 0; border: 0; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.size-info a { display: inline-block; margin-top: 6px; color: var(--light); }
+.size-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; margin-top: 8px; }
+.size-table th, .size-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+.size-table th { color: var(--grey); font-weight: 400; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.size-table td:first-child { color: var(--white); font-weight: 700; }
+.size-table tr.on td { background: var(--red); color: #000; }
+.talles { padding: clamp(72px, 10vw, 140px) var(--pad); border-top: 1px solid var(--line); }
+.talles h2 { margin: 30px 0 20px; }
+.talles-tip { max-width: 640px; color: var(--light); line-height: 1.5; margin-bottom: 36px; }
+.talles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.talles-card h3 { font-size: 22px; margin-bottom: 4px; }
+.talles-one { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--light); }
+.talles-one b { display: block; color: var(--white); font-size: 13px; }
+.talles-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 40px 0 0; }
+.talles-how dt { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.talles-how dd { margin: 6px 0 0; color: var(--light); line-height: 1.45; font-size: 14px; }

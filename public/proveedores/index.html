@@ -184,6 +184,13 @@ Gracias, quedo atento!`,
 };
 const FOLLOW = {
   recordatorio: n => `Hola ${n}! ¿Cómo andan? Les escribí hace unos días por la consulta de estampado/prendas para mi marca ${ME.brand}. ¿Pudieron verla? Si les sirve, les paso el diseño para que me coticen. Gracias!`,
+  kit: n => `Hola ${n}! ¿Cómo va? Quiero arrancar con una tanda de muestras de ${ME.brand}, todo en NEGRO, para probar la calidad antes de abrir la preventa:
+- 1 remera oversize: logo en el pecho (10 cm) + espalda (29,7 x 40 cm)
+- 1 buzo con capucha: logo en el pecho (10 cm) + espalda (29,7 x 33 cm)
+- 1 jogger de frisa: logo chico vertical en la pierna (30 x 4 cm)
+- 1 gorra: logo al frente (7 cm), bordado o estampado
+- 1 piluso: logo al frente (5,5 cm), bordado o estampado
+¿Cuáles me pueden hacer, a qué precio cada una y para cuándo? ¿Me pasan también su tabla de medidas en cm (ancho de pecho, largo y manga) para cargarla en la web? Les mando los diseños. Gracias!`,
   muestra: n => `Hola ${n}! Gracias por la info. Me gustaría arrancar con una muestra: 1 remera oversize negra con el diseño de ${ME.brand} (les paso el archivo). ¿Cuánto sería y para cuándo la tendrían? La quiero lavar un par de veces para ver cómo queda el estampado antes de hacer pedidos fijos.`,
 };
 
@@ -383,6 +390,7 @@ function card(p){
         <select data-f="follow" style="margin-left:8px">
           <option value="recordatorio" ${p.follow==='recordatorio'?'selected':''}>No respondió</option>
           <option value="muestra" ${p.follow==='muestra'?'selected':''}>Pedir muestra</option>
+          <option value="kit" ${p.follow==='kit'?'selected':''}>Kit de muestras (negro)</option>
         </select>
       </h3>
       <textarea readonly style="min-height:90px">${esc(fmsg)}</textarea>

@@ -1,8 +1,8 @@
 // Guía de talles 2R: medidas en cm, con la prenda apoyada plana.
-// Son de referencia mientras definimos el taller: cuando el taller pase su tabla, se cambian acá.
+// Son de referencia: Estampame trabaja corte clásico (no oversize). Cuando pasen su tabla en cm, se cambian acá.
 export const SIZE_GUIDE = {
   tee: {
-    title: 'Remeras oversize',
+    title: 'Remeras',
     cols: ['Ancho de pecho', 'Largo', 'Manga'],
     rows: { S: [54, 70, 22], M: [57, 72, 23], L: [60, 74, 24], XL: [63, 76, 25], XXL: [66, 78, 26] },
   },

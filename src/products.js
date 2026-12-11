@@ -1,10 +1,15 @@
 // Catálogo. Para sumar una prenda, copiá un objeto y cambiá los datos.
-// ⚠️ Los precios son de EJEMPLO: ajustalos según lo que te cobre el taller.
 //
-// type:  'tee' | 'hoodie' | 'cap' | 'beanie' | 'bucket' | 'jogger'  (define el dibujo)
-// print: 'logo' | 'big' | 'stripe'                        (define la estampa)
-// art:   estampas reales { front, back } (archivos en public/estampas)
-// drop:  en qué drop sale ('001' se ve ahora; '002' queda guardada para el próximo)
+// Precios de venta (ARS). Costo de referencia = cotización de Estampame del 10/12, sin IVA:
+//   remera con 2 estampas $24.000 · buzo canguro con 2 estampas $35.000 · gorra estampada $8.000-10.000.
+//   Remera a $32.000 ya decidido. Buzo y gorra siguen con el precio que tenían: revisalos cuando llegue el total.
+//
+// type:   'tee' | 'hoodie' | 'cap' | 'beanie' | 'bucket' | 'jogger'  (define el dibujo)
+// print:  'logo' | 'big' | 'stripe'                        (define la estampa)
+// art:    estampas reales { front, back } (archivos en public/estampas)
+// photos: fotos reales por color, { negro: { back: 'remera-thug-life-negro-espalda.jpg', front: '...' } }
+//         (archivos en public/fotos). Si hay foto para ese color y vista, se muestra la foto en vez del dibujo.
+// drop:   en qué drop sale ('001' se ve ahora; '002' queda guardada para el próximo)
 
 export const COLORS = {
   negro: { label: 'Negro', hex: '#0d0d0d' },
@@ -17,24 +22,24 @@ const ROPA = ['S', 'M', 'L', 'XL', 'XXL']
 export const CATEGORIES = [
   { id: 'todo', label: 'Todo' },
   { id: 'remeras', label: 'Remeras' },
-  { id: 'hoodies', label: 'Hoodies' },
+  { id: 'hoodies', label: 'Buzos' },
   { id: 'gorras', label: 'Gorras' },
   { id: 'pantalones', label: 'Pantalones' },
 ]
 
 export const PRODUCTS = [
   { id: 'tee-clasica', drop: '001', art: { front: 'logo', back: 'thug-life' }, name: 'Remera Thug Life', category: 'remeras', type: 'tee', print: 'logo',
-    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · algodón pesado' },
-  { id: 'hoodie-heavy', drop: '001', art: { front: 'logo', back: 'catarsis' }, name: 'Hoodie Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
-    price: 65000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Frisa · capucha doble' },
+    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Corte clásico unisex · algodón 30/1 · logo pecho + espalda' },
+  { id: 'hoodie-heavy', drop: '001', art: { front: 'logo', back: 'catarsis' }, name: 'Buzo Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
+    price: 65000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Canguro con capucha · logo pecho + espalda' },
   { id: 'tee-bloque', drop: '002', art: { front: 'logo', back: 'inevitable' }, name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Oversize · estampa XL' },
-  { id: 'gorra', drop: '002', art: { front: 'gorra' }, name: 'Gorra Bordada', category: 'gorras', type: 'cap', print: 'logo',
-    price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · bordado' },
+    price: 32000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Corte clásico unisex · estampa grande en la espalda' },
+  { id: 'gorra', drop: '002', art: { front: 'gorra' }, name: 'Gorra Skermo', category: 'gorras', type: 'cap', print: 'logo',
+    price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · cerrada atrás · estampada' },
   { id: 'jogger', drop: '002', art: { front: 'jogger' }, name: 'Jogger Línea', category: 'pantalones', type: 'jogger', print: 'stripe',
     price: 48000, sizes: ROPA, colors: ['gris', 'negro'], note: 'Frisa · puño elástico' },
-  { id: 'hoodie-franja', drop: '002', art: { front: 'logo', back: 'secuencias' }, name: 'Hoodie Secuencias', category: 'hoodies', type: 'hoodie', print: 'stripe',
-    price: 68000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Frisa · corte boxy' },
+  { id: 'hoodie-franja', drop: '002', art: { front: 'logo', back: 'secuencias' }, name: 'Buzo Secuencias', category: 'hoodies', type: 'hoodie', print: 'stripe',
+    price: 68000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Canguro con capucha · logo pecho + espalda' },
   { id: 'beanie', drop: '002', art: { front: 'piluso' }, name: 'Beanie', category: 'gorras', type: 'beanie', print: 'logo',
     price: 16000, sizes: ['Único'], colors: ['rojo', 'negro', 'gris'], note: 'Tejido · doblez alto' },
   { id: 'piluso', drop: '001', art: { front: 'piluso' }, name: 'Piluso', category: 'gorras', type: 'bucket', print: 'logo',
@@ -43,11 +48,11 @@ export const PRODUCTS = [
     price: 55000, sizes: ROPA, colors: ['negro', 'gris'], note: 'Gabardina · corte ancho' },
   // DROP 003: remeras de frase (oculto hasta que se active en config.js)
   { id: 'tee-disparen', drop: '003', art: { front: 'logo', back: 'disparen' }, name: 'Remera Disparen', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Oversize · frase en la espalda' },
+    price: 32000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Corte clásico unisex · frase en la espalda' },
   { id: 'tee-escribo', drop: '003', art: { front: 'logo', back: 'escribo' }, name: 'Remera Escribo', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Oversize · frase en la espalda' },
+    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Corte clásico unisex · frase en la espalda' },
   { id: 'tee-sonido', drop: '003', art: { front: 'logo', back: 'primero-el-sonido' }, name: 'Remera Primero el Sonido', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Oversize · frase en la espalda' },
+    price: 32000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Corte clásico unisex · frase en la espalda' },
 ]
 
 export const formatARS = (n) =>

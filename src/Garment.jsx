@@ -1,7 +1,7 @@
 import { COLORS } from './products.js'
 
-// Maquetas de prendas dibujadas en SVG. Cuando tengas fotos reales,
-// reemplazá <Garment /> por un <img /> en ProductCard.
+// Maquetas de prendas dibujadas en SVG. Cuando una prenda tiene foto real
+// (campo photos en products.js), ProductCard muestra la foto en vez de este dibujo.
 
 // Estampas reales (public/estampas/<nombre>-<color>.png) y su tamaño de impresión en mm.
 const ART_MM = {

@@ -5,6 +5,8 @@ import { ARTIST, BRAND, CITY, DROP, DROP_ACTIVO, EMAIL, PREVENTA, HANDLES, LINKS
 import { CATEGORIES, COLORS, PRODUCTS, formatARS } from './products.js'
 import Garment from './Garment.jsx'
 
+const BASE = import.meta.env.BASE_URL
+
 // ─── Preventa ────────────────────────────────────────────────
 const DROP_PRODUCTS = PRODUCTS.filter((p) => p.drop === DROP_ACTIVO)
 const toDate = (s) => (s ? new Date(s.length <= 16 ? `${s}:00-03:00` : s) : null)
@@ -138,7 +140,10 @@ function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
       <div className={`card-art tone-${color}`}>
         <span className="card-num">{String(index + 1).padStart(2, '0')}</span>
         <span className="card-tag">A pedido</span>
-        <Garment type={product.type} color={color} print={product.print} art={product.art} view={view} />
+        {product.photos?.[color]?.[view]
+          ? <img className="garment photo" src={`${BASE}fotos/${product.photos[color][view]}`}
+              alt={`${product.name} ${COLORS[color].label}, ${view === 'back' ? 'espalda' : 'frente'}`} loading="lazy" />
+          : <Garment type={product.type} color={color} print={product.print} art={product.art} view={view} />}
         {product.art?.back && (
           <div className="view-toggle" role="group" aria-label="Vista">
             {[['back', 'Espalda'], ['front', 'Frente']].map(([v, l]) => (

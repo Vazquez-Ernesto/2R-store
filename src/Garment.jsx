@@ -13,6 +13,7 @@ const ART_MM = {
 // (escala exagerada a propósito para que se lean en la tienda; la real es ~5.8 mm por unidad)
 const ART_PLACE = {
   tee: { back: { top: 40 }, front: { top: 48 }, mm: 4.1 },
+  tank: { back: { top: 52 }, front: { top: 66 }, mm: 4.4 },
   hoodie: { back: { top: 58 }, front: { top: 86 }, mm: 4.1 },
   bucket: { front: { top: 62 }, mm: 1.9 },
   cap: { front: { top: 72, x: 96 }, mm: 1.1 },
@@ -26,6 +27,13 @@ const SHAPES = {
     body: 'M70 30 L50 38 L16 64 L34 94 L52 82 L52 176 L148 176 L148 82 L166 94 L184 64 L150 38 L130 30 Q100 52 70 30 Z',
     extra: (view) => view !== 'back' && <path d="M70 30 Q100 52 130 30" className="g-line" />,
     print: { x: 100, y: 112 },
+  },
+  tank: {
+    body: 'M64 20 L82 20 Q84 52 100 56 Q116 52 118 20 L136 20 Q138 62 152 76 L152 178 L48 178 L48 76 Q62 62 64 20 Z',
+    extra: (view) => view !== 'back'
+      ? <path d="M82 20 Q84 52 100 56 Q116 52 118 20" className="g-line" />
+      : <path d="M82 20 Q86 34 100 36 Q114 34 118 20" className="g-line" />,
+    print: { x: 100, y: 116 },
   },
   hoodie: {
     body: 'M68 38 L44 48 L12 124 L36 134 L54 94 L54 180 L146 180 L146 94 L164 134 L188 124 L156 48 L132 38 Q100 64 68 38 Z',

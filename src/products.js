@@ -4,7 +4,7 @@
 //   remera con 2 estampas $24.000 · buzo canguro con 2 estampas $35.000 · gorra estampada $8.000-10.000.
 //   Remera a $32.000 ya decidido. Buzo y gorra siguen con el precio que tenían: revisalos cuando llegue el total.
 //
-// type:   'tee' | 'hoodie' | 'cap' | 'beanie' | 'bucket' | 'jogger'  (define el dibujo)
+// type:   'tee' | 'tank' | 'hoodie' | 'cap' | 'beanie' | 'bucket' | 'jogger'  (define el dibujo)
 // print:  'logo' | 'big' | 'stripe'                        (define la estampa)
 // art:    estampas reales { front, back } (archivos en public/estampas)
 // photos: fotos reales por color, { negro: { back: 'remera-thug-life-negro-espalda.jpg', front: '...' } }
@@ -35,6 +35,8 @@ export const PRODUCTS = [
   { id: 'hoodie-heavy', drop: '001', art: { front: 'logo', back: 'catarsis' }, name: 'Buzo Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
     price: 65000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Canguro con capucha · logo pecho + espalda',
     photos: { negro: { back: 'buzo-catarsis-negro-espalda.jpg' }, gris: { back: 'buzo-catarsis-gris-espalda.jpg' }, rojo: { back: 'buzo-catarsis-rojo-espalda.jpg' } } },
+  { id: 'musculosa-catarsis', drop: '001', art: { front: 'logo', back: 'catarsis' }, name: 'Musculosa Catarsis', category: 'remeras', type: 'tank', print: 'big',
+    price: 30000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Musculosa para el verano · logo pecho + Catarsis en la espalda' },
   { id: 'tee-bloque', drop: '002', art: { front: 'logo', back: 'inevitable' }, name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
     price: 32000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Corte clásico unisex · estampa grande en la espalda' },
   { id: 'gorra', drop: '001', art: { front: 'gorra' }, name: 'Gorra Skermo', category: 'gorras', type: 'cap', print: 'logo',

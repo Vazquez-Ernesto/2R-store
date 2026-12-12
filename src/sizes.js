@@ -6,6 +6,11 @@ export const SIZE_GUIDE = {
     cols: ['Ancho de pecho', 'Largo', 'Manga'],
     rows: { S: [54, 70, 22], M: [57, 72, 23], L: [60, 74, 24], XL: [63, 76, 25], XXL: [66, 78, 26] },
   },
+  tank: {
+    title: 'Musculosas',
+    cols: ['Ancho de pecho', 'Largo'],
+    rows: { S: [50, 68], M: [53, 70], L: [56, 72], XL: [59, 74], XXL: [62, 76] },
+  },
   hoodie: {
     title: 'Buzos / hoodies',
     cols: ['Ancho de pecho', 'Largo', 'Manga'],

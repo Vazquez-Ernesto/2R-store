@@ -147,6 +147,7 @@ h2 {
 .card:hover .garment { transform: rotate(-5deg) scale(1.07); }
 .garment.photo { width: 100%; height: 100%; object-fit: cover; filter: none; }
 .card:hover .garment.photo { transform: scale(1.04); }
+.photo-note { position: absolute; right: 10px; bottom: 14px; z-index: 2; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: #ddd; background: rgba(0,0,0,.6); padding: 3px 7px; pointer-events: none; }
 .g-body, .g-part { fill: var(--g-fill); stroke: rgba(255, 255, 255, .16); stroke-width: 1; }
 .g-part { filter: brightness(.86); }
 .g-line { fill: none; stroke: rgba(0, 0, 0, .38); stroke-width: 1.4; }

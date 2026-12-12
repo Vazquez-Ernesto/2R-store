@@ -144,6 +144,7 @@ function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
           ? <img className="garment photo" src={`${BASE}fotos/${product.photos[color][view]}`}
               alt={`${product.name} ${COLORS[color].label}, ${view === 'back' ? 'espalda' : 'frente'}`} loading="lazy" />
           : <Garment type={product.type} color={color} print={product.print} art={product.art} view={view} />}
+        {product.photos?.[color]?.[view] && <span className="photo-note">Imagen ilustrativa</span>}
         {product.art?.back && (
           <div className="view-toggle" role="group" aria-label="Vista">
             {[['back', 'Espalda'], ['front', 'Frente']].map(([v, l]) => (

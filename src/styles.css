@@ -152,6 +152,9 @@ h2 {
 .g-part { filter: brightness(.86); }
 .g-line { fill: none; stroke: rgba(0, 0, 0, .38); stroke-width: 1.4; }
 .g-print { font-family: var(--display); letter-spacing: -.02em; }
+.g-drip { font-family: var(--drip); }
+.g-mono { font-family: var(--mono); font-weight: 700; }
+.g-mono.g-thin { font-weight: 400; }
 
 .card-info { padding: 18px; display: grid; gap: 12px; flex: 1; align-content: start; }
 .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }

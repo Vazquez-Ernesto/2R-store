@@ -8,6 +8,7 @@
 // print:  'logo' | 'big' | 'stripe'                        (define la estampa)
 // art:    estampas reales { front, back } (archivos en public/estampas)
 // photos: fotos reales por color, { negro: { back: 'remera-thug-life-negro-espalda.jpg', front: '...' } }
+// views: vistas propias, ej. [['front','Frente'],['side','Costado']]; si falta, Espalda/Frente cuando hay art.back
 //         (archivos en public/fotos). Si hay foto para ese color y vista, se muestra la foto en vez del dibujo.
 // drop:   en qué drop sale ('001' se ve ahora; '002' queda guardada para el próximo)
 
@@ -37,8 +38,13 @@ export const PRODUCTS = [
   { id: 'tee-bloque', drop: '002', art: { front: 'logo', back: 'inevitable' }, name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
     price: 32000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Corte clásico unisex · estampa grande en la espalda' },
   { id: 'gorra', drop: '001', art: { front: 'gorra' }, name: 'Gorra Skermo', category: 'gorras', type: 'cap', print: 'logo',
-    price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · cerrada atrás · estampada',
-    photos: { negro: { front: 'gorra-skermo-negro-frente.jpg' }, gris: { front: 'gorra-skermo-gris-frente.jpg' }, rojo: { front: 'gorra-skermo-rojo-frente.jpg' } } },
+    price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · cerrada atrás · carita al frente, SKERMO al costado',
+    views: [['front', 'Frente'], ['side', 'Costado']],
+    photos: {
+      negro: { front: 'gorra-carita-negro-frente.jpg', side: 'gorra-skermo-negro-costado.jpg' },
+      gris: { front: 'gorra-carita-gris-frente.jpg', side: 'gorra-skermo-gris-costado.jpg' },
+      rojo: { front: 'gorra-carita-rojo-frente.jpg', side: 'gorra-skermo-rojo-costado.jpg' },
+    } },
   { id: 'jogger', drop: '002', art: { front: 'jogger' }, name: 'Jogger Línea', category: 'pantalones', type: 'jogger', print: 'stripe',
     price: 48000, sizes: ROPA, colors: ['gris', 'negro'], note: 'Frisa · puño elástico' },
   { id: 'hoodie-franja', drop: '002', art: { front: 'logo', back: 'secuencias' }, name: 'Buzo Secuencias', category: 'hoodies', type: 'hoodie', print: 'stripe',

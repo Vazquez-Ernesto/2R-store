@@ -126,7 +126,8 @@ function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
   const [size, setSize] = useState(product.sizes.length === 1 ? product.sizes[0] : null)
   const [warn, setWarn] = useState(false)
   const [added, setAdded] = useState(false)
-  const [view, setView] = useState(product.art?.back ? 'back' : 'front')
+  const views = product.views || (product.art?.back ? [['back', 'Espalda'], ['front', 'Frente']] : null)
+  const [view, setView] = useState(views ? views[0][0] : 'front')
 
   const add = () => {
     if (!size) { setWarn(true); return }
@@ -142,12 +143,12 @@ function ProductCard({ product, index, onAdd, abierta, closedLabel }) {
         <span className="card-tag">A pedido</span>
         {product.photos?.[color]?.[view]
           ? <img className="garment photo" src={`${BASE}fotos/${product.photos[color][view]}`}
-              alt={`${product.name} ${COLORS[color].label}, ${view === 'back' ? 'espalda' : 'frente'}`} loading="lazy" />
+              alt={`${product.name} ${COLORS[color].label}, ${(views?.find(([v]) => v === view)?.[1] || 'Frente').toLowerCase()}`} loading="lazy" />
           : <Garment type={product.type} color={color} print={product.print} art={product.art} view={view} />}
         {product.photos?.[color]?.[view] && <span className="photo-note">Imagen ilustrativa</span>}
-        {product.art?.back && (
+        {views && (
           <div className="view-toggle" role="group" aria-label="Vista">
-            {[['back', 'Espalda'], ['front', 'Frente']].map(([v, l]) => (
+            {views.map(([v, l]) => (
               <button key={v} type="button" className={view === v ? 'on' : ''} aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>
             ))}
           </div>

@@ -25,16 +25,14 @@ const BASE = import.meta.env.BASE_URL
 // Estampas dibujadas en el código (copiadas del Figma del Drop 001), en unidades del viewBox de 200.
 // ink.accent = rojo 2R (negro sobre tela roja), ink.light = blanco (negro sobre tela gris).
 const ART_SVG = {
-  // Musculosa Thug Life, frente: THUG en el pecho, FOR LIFE al costado y franja con 2R en el ruedo.
+  // Musculosa Thug Life, frente: THUG en el pecho y FOR LIFE al costado (sin franja en el ruedo).
   'thug-tank-front': ({ accent, light, band, clip }) => (
     <>
       <text x="102" y="92" className="g-drip" fontSize="13" fill={accent}>THUG</text>
       <text transform="translate(145 166) rotate(-90)" className="g-mono" fontSize="4.2" letterSpacing="1.2" fill={light}>FOR LIFE · FOR LIFE</text>
-      <g clipPath={`url(#${clip})`}><rect x="40" y="170" width="120" height="8" fill={accent} /></g>
-      <text x="100" y="176.6" textAnchor="middle" className="g-print" fontSize="6" fill={band}>2R</text>
     </>
   ),
-  // Musculosa Thug Life, espalda: THUG / LIFE con chorreado, FOR LIFE, la frase y 2R, más la franja del ruedo.
+  // Musculosa Thug Life, espalda: THUG / LIFE con chorreado, FOR LIFE, la frase y 2R.
   'thug-tank-back': ({ accent, light, clip }) => (
     <>
       <g transform="translate(62 52) scale(0.475)">
@@ -46,7 +44,6 @@ const ART_SVG = {
         <text x="80" y="181" textAnchor="middle" className="g-mono g-thin" fontSize="8.3" fill={light}>"SI VAN A MATARME, QUE DISPAREN"</text>
         <text x="80" y="206" textAnchor="middle" className="g-print" fontSize="20.7" fill={accent}>2R</text>
       </g>
-      <g clipPath={`url(#${clip})`}><rect x="40" y="170" width="120" height="8" fill={accent} /></g>
     </>
   ),
 }

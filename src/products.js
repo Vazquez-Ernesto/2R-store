@@ -26,6 +26,7 @@ export const CATEGORIES = [
   { id: 'hoodies', label: 'Buzos' },
   { id: 'gorras', label: 'Gorras' },
   { id: 'pantalones', label: 'Pantalones' },
+  { id: 'mujer', label: 'Mujer' },
 ]
 
 export const PRODUCTS = [
@@ -56,6 +57,13 @@ export const PRODUCTS = [
     price: 24000, sizes: ['Único'], colors: ['negro'], note: 'Ninja 2R bordado al frente · SKERMO 2R al costado',
     views: [['front', 'Frente'], ['side', 'Costado']],
     photos: { negro: { front: 'piluso-ninja-negro-frente.jpg', side: 'piluso-ninja-negro-costado.jpg' } } },
+  { id: 'conjunto-ninja', drop: '001', art: { front: 'logo' }, name: 'Conjunto Ninja 2R', category: 'mujer', type: 'tank', print: 'logo',
+    price: 38000, sizes: ['XS', 'S', 'M', 'L'], colors: ['negro', 'gris'], note: 'Conjunto de mujer · musculosa corta de breteles con el ninja 2R + short con ninjas, katanas y 2R',
+    views: [['set', 'Conjunto'], ['top', 'Top'], ['short', 'Short']],
+    photos: {
+      negro: { set: 'conjunto-ninja-negro-conjunto.jpg', top: 'conjunto-ninja-negro-top.jpg', short: 'conjunto-ninja-negro-short.jpg' },
+      gris: { set: 'conjunto-ninja-gris-conjunto.jpg', top: 'conjunto-ninja-gris-top.jpg', short: 'conjunto-ninja-gris-short.jpg' },
+    } },
   { id: 'jogger', drop: '002', art: { front: 'jogger' }, name: 'Jogger Línea', category: 'pantalones', type: 'jogger', print: 'stripe',
     price: 48000, sizes: ROPA, colors: ['gris', 'negro'], note: 'Frisa · puño elástico' },
   { id: 'hoodie-franja', drop: '002', art: { front: 'logo', back: 'secuencias' }, name: 'Buzo Secuencias', category: 'hoodies', type: 'hoodie', print: 'stripe',

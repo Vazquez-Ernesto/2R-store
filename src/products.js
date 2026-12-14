@@ -31,16 +31,16 @@ export const CATEGORIES = [
 
 export const PRODUCTS = [
   { id: 'tee-clasica', drop: '001', art: { front: 'logo', back: 'thug-life' }, name: 'Remera Thug Life', category: 'remeras', type: 'tee', print: 'logo',
-    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Corte clásico unisex · algodón 30/1 · logo pecho + espalda',
+    price: 42000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Corte clásico unisex · algodón 30/1 · logo pecho + espalda',
     photos: { negro: { front: 'remera-thug-life-negro-frente.jpg', back: 'remera-thug-life-negro-espalda.jpg' }, gris: { front: 'remera-thug-life-gris-frente.jpg', back: 'remera-thug-life-gris-espalda.jpg' }, rojo: { front: 'remera-thug-life-rojo-frente.jpg', back: 'remera-thug-life-rojo-espalda.jpg' } } },
   { id: 'hoodie-heavy', drop: '001', art: { front: 'logo', back: 'catarsis' }, name: 'Buzo Catarsis', category: 'hoodies', type: 'hoodie', print: 'big',
     price: 65000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Canguro con capucha · logo pecho + espalda',
     photos: { negro: { front: 'buzo-catarsis-negro-frente.jpg', back: 'buzo-catarsis-negro-espalda.jpg' }, gris: { front: 'buzo-catarsis-gris-frente.jpg', back: 'buzo-catarsis-gris-espalda.jpg' }, rojo: { front: 'buzo-catarsis-rojo-frente.jpg', back: 'buzo-catarsis-rojo-espalda.jpg' } } },
   { id: 'musculosa-thug-life', drop: '001', art: { front: 'thug-tank-front', back: 'thug-tank-back' }, name: 'Musculosa Thug Life', category: 'remeras', type: 'tank', print: 'big',
-    price: 30000, sizes: ROPA, colors: ['negro'], note: 'Musculosa para el verano · THUG en el pecho y Thug Life en la espalda',
+    price: 40000, sizes: ROPA, colors: ['negro'], note: 'Musculosa para el verano · THUG en el pecho y Thug Life en la espalda',
     photos: { negro: { front: 'musculosa-thug-life-negro-frente.jpg', back: 'musculosa-thug-life-negro-espalda.jpg' } } },
   { id: 'tee-bloque', drop: '002', art: { front: 'logo', back: 'inevitable' }, name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Corte clásico unisex · estampa grande en la espalda' },
+    price: 42000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Corte clásico unisex · estampa grande en la espalda' },
   { id: 'gorra', drop: '001', art: { front: 'gorra' }, name: 'Gorra Skermo', category: 'gorras', type: 'cap', print: 'logo',
     price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · cerrada atrás · carita al frente, SKERMO al costado',
     views: [['front', 'Frente'], ['side', 'Costado']],
@@ -76,11 +76,11 @@ export const PRODUCTS = [
     price: 55000, sizes: ROPA, colors: ['negro', 'gris'], note: 'Gabardina · corte ancho' },
   // DROP 003: remeras de frase (oculto hasta que se active en config.js)
   { id: 'tee-disparen', drop: '003', art: { front: 'logo', back: 'disparen' }, name: 'Remera Disparen', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Corte clásico unisex · frase en la espalda' },
+    price: 42000, sizes: ROPA, colors: ['negro', 'rojo', 'gris'], note: 'Corte clásico unisex · frase en la espalda' },
   { id: 'tee-escribo', drop: '003', art: { front: 'logo', back: 'escribo' }, name: 'Remera Escribo', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Corte clásico unisex · frase en la espalda' },
+    price: 42000, sizes: ROPA, colors: ['negro', 'gris', 'rojo'], note: 'Corte clásico unisex · frase en la espalda' },
   { id: 'tee-sonido', drop: '003', art: { front: 'logo', back: 'primero-el-sonido' }, name: 'Remera Primero el Sonido', category: 'remeras', type: 'tee', print: 'big',
-    price: 32000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Corte clásico unisex · frase en la espalda' },
+    price: 42000, sizes: ROPA, colors: ['gris', 'negro', 'rojo'], note: 'Corte clásico unisex · frase en la espalda' },
 ]
 
 export const formatARS = (n) =>

@@ -41,7 +41,7 @@ export const PRODUCTS = [
     photos: { negro: { front: 'musculosa-thug-life-negro-frente.jpg', back: 'musculosa-thug-life-negro-espalda.jpg' } } },
   { id: 'tee-bloque', drop: '002', art: { front: 'logo', back: 'inevitable' }, name: 'Remera Inevitable', category: 'remeras', type: 'tee', print: 'big',
     price: 42000, sizes: ROPA, colors: ['rojo', 'negro', 'gris'], note: 'Corte clásico unisex · estampa grande en la espalda' },
-  { id: 'gorra', drop: '001', art: { front: 'gorra' }, name: 'Gorra Skermo', category: 'gorras', type: 'cap', print: 'logo',
+  { id: 'gorra', drop: 'pausa', art: { front: 'gorra' }, name: 'Gorra Skermo', category: 'gorras', type: 'cap', print: 'logo',
     price: 22000, sizes: ['Único'], colors: ['negro', 'rojo', 'gris'], note: 'Visera curva · cerrada atrás · carita al frente, SKERMO al costado',
     views: [['front', 'Frente'], ['side', 'Costado']],
     photos: {

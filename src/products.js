@@ -10,7 +10,7 @@
 // photos: fotos reales por color, { negro: { back: 'remera-thug-life-negro-espalda.jpg', front: '...' } }
 // views: vistas propias, ej. [['front','Frente'],['side','Costado']]; si falta, Espalda/Frente cuando hay art.back
 //         (archivos en public/fotos). Si hay foto para ese color y vista, se muestra la foto en vez del dibujo.
-// drop:   en qué drop sale ('001' se ve ahora; '002' queda guardada para el próximo)
+// drop:   en qué drop sale ('001' se ve ahora; '002' queda guardada para el próximo; 'pausa' = oculta, sin borrar)
 
 export const COLORS = {
   negro: { label: 'Negro', hex: '#0d0d0d' },
@@ -57,7 +57,7 @@ export const PRODUCTS = [
     price: 24000, sizes: ['Único'], colors: ['negro'], note: 'Ninja 2R bordado al frente · SKERMO 2R al costado',
     views: [['front', 'Frente'], ['side', 'Costado']],
     photos: { negro: { front: 'piluso-ninja-negro-frente.jpg', side: 'piluso-ninja-negro-costado.jpg' } } },
-  { id: 'conjunto-ninja', drop: '001', art: { front: 'logo' }, name: 'Conjunto Ninja 2R', category: 'mujer', type: 'tank', print: 'logo',
+  { id: 'conjunto-ninja', drop: 'pausa', art: { front: 'logo' }, name: 'Conjunto Ninja 2R', category: 'mujer', type: 'tank', print: 'logo',
     price: 38000, sizes: ['XS', 'S', 'M', 'L'], colors: ['negro', 'gris'], note: 'Conjunto de mujer · musculosa corta de breteles con el ninja 2R + short con ninjas, katanas y 2R',
     views: [['set', 'Conjunto'], ['top', 'Top'], ['short', 'Short']],
     photos: {
